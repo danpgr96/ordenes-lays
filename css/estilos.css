@@ -282,7 +282,7 @@ p {
   font-family: var(--fuente-titulo);
   font-size: 0.75rem;
   letter-spacing: 0.1em;
-  color: rgba(226, 87, 173, 0.78);
+  color: #f3d999;
   pointer-events: none;
 }
 
