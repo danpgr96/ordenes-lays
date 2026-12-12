@@ -253,3 +253,105 @@ window.addEventListener("resize", () => {
     world.height(window.innerHeight);
   }
 });
+
+/* --- CONFIGURACIÓN DE ENLACES --- */
+const enlacesConfig = {
+  amazonLibro: {
+    bloqueado: true // cámbialo a false para que abra el enlace normal
+  }
+};
+
+const amazonBookLink = document.getElementById("amazonBookLink");
+let tooltipTimeout = null;
+
+function mostrarTooltipEnlace(linkEl) {
+  if (!linkEl) return;
+  linkEl.classList.add("show-tooltip");
+  clearTimeout(tooltipTimeout);
+  tooltipTimeout = setTimeout(() => {
+    linkEl.classList.remove("show-tooltip");
+  }, 2200);
+}
+
+if (amazonBookLink) {
+  amazonBookLink.addEventListener("click", (e) => {
+    if (enlacesConfig.amazonLibro.bloqueado) {
+      e.preventDefault();
+      mostrarTooltipEnlace(amazonBookLink);
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!amazonBookLink.contains(e.target)) {
+      amazonBookLink.classList.remove("show-tooltip");
+    }
+  });
+}
+
+/* --- DETECCIÓN DE BANDERA DEL PAÍS DEL VISITANTE --- */
+const flagWrapper = document.getElementById("userCountryFlag");
+const flagImg = document.getElementById("userFlagImg");
+
+function obtenerPaisNavegador() {
+  const locale = navigator.languages?.[0] || navigator.language || "";
+  // Extrae el código de país de formatos como "es-ES", "es-419" o "en-US"
+  try {
+    const region = new Intl.Locale(locale).region;
+    if (region && /^[A-Z]{2}$/.test(region)) {
+      return region;
+    }
+  } catch (_) {
+    const partes = locale.split("-");
+    if (partes[1] && /^[A-Za-z]{2}$/.test(partes[1])) {
+      return partes[1].toUpperCase();
+    }
+  }
+  return null;
+}
+
+function pintarBandera(codigoPais) {
+  if (!flagWrapper || !flagImg || !codigoPais) return;
+  const iso = codigoPais.toLowerCase();
+
+  let nombrePais = codigoPais.toUpperCase();
+  try {
+    const displayNames = new Intl.DisplayNames(["es"], { type: "region" });
+    nombrePais = displayNames.of(codigoPais.toUpperCase()) || nombrePais;
+  } catch (_) {}
+
+  flagImg.src = `https://flagcdn.com/w40/${iso}.png`;
+  flagImg.alt = `Bandera de ${nombrePais}`;
+  flagWrapper.title = nombrePais;
+  flagWrapper.setAttribute("aria-label", `Visitante desde ${nombrePais}`);
+  flagWrapper.classList.remove("hidden");
+}
+
+async function detectarBanderaUsuario() {
+  // Pintado instantáneo con el idioma/región del navegador
+  const paisLocal = obtenerPaisNavegador();
+  if (paisLocal) {
+    pintarBandera(paisLocal);
+  }
+
+  // 2. Refinado opcional con IP (por si el navegador está en en-US pero accede desde España, etc.)
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2500);
+
+    const res = await fetch("https://ipwho.is/?fields=success,country_code", {
+      signal: controller.signal
+    });
+    clearTimeout(timeout);
+
+    if (res.ok) {
+      const data = await res.json();
+      if (data.success && data.country_code) {
+        pintarBandera(data.country_code);
+      }
+    }
+  } catch (_) {
+    // Si falla o está bloqueado, se mantiene el país detectado por navegador
+  }
+}
+
+detectarBanderaUsuario();

@@ -51,9 +51,33 @@ header {
 
 nav {
   display: flex;
+  align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 1rem 2rem;
+  gap: 1rem 1.75rem;
+}
+
+.nav-flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.45rem;
+  border-left: 1px solid var(--borde-dorado);
+  padding-left: 0.9rem;
+}
+
+.nav-flag.hidden {
+  display: none;
+}
+
+.nav-flag img {
+  display: block;
+  width: 22px;
+  height: 16px;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1px solid rgba(212, 175, 95, 0.45);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
 nav a {
@@ -396,4 +420,82 @@ p {
   .arcane-hud-bottom {
     font-size: 0.65rem;
   }
+}
+
+/* Enlaces de Redes Sociales y Libro */
+.social-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.45rem;
+  font-family: var(--fuente-titulo);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--texto-principal);
+  background: rgba(18, 13, 9, 0.72);
+  border: 1px solid var(--borde-dorado);
+  border-radius: 999px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+.social-link:hover {
+  transform: translateY(-2px);
+  color: var(--oro);
+  border-color: var(--oro);
+  box-shadow: 0 0 22px rgba(212, 175, 95, 0.28);
+}
+
+/* Destacado dorado para el enlace del libro en Amazon */
+.social-link {
+  position: relative;
+}
+
+.link-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 0.4rem 0.85rem;
+  font-family: var(--fuente-titulo);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff8e7;
+  background: rgba(14, 11, 24, 0.96);
+  border: 1px solid var(--borde-dorado);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 50;
+}
+
+/* Pequeña flecha apuntando hacia el enlace */
+.link-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--borde-dorado);
+}
+
+.social-link.show-tooltip .link-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
