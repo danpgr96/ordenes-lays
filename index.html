@@ -3,34 +3,88 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Texto de prueba</title>
+  <title>Atlas Arcano de Academias</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/estilos.css" />
+  <script src="https://unpkg.com/globe.gl"></script>
 </head>
 <body>
   <header>
     <nav>
-      <a href="#inicio">Inicio</a>
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#contacto">Contacto</a>
-      <a href="#lore">Lore</a>
+      <a href="#inicio" class="nav-link active" data-tab="inicio">Inicio</a>
+      <a href="#sobre-mi" class="nav-link" data-tab="sobre-mi">Sobre mí</a>
+      <a href="#academias" class="nav-link" data-tab="academias">Academias</a>
+      <a href="#lore" class="nav-link" data-tab="lore">Lore</a>
+      <a href="#contacto" class="nav-link" data-tab="contacto">Contacto</a>
     </nav>
   </header>
 
-  <main id="inicio">
-    <section>
-      <h1>Hola, mundo</h1>
-      <p>Esta es una estructura HTML5 básica para empezar tu proyecto.</p>
+  <main>
+    <!-- PESTAÑA 1: INICIO -->
+    <section id="inicio" class="tab-screen active">
+      <div class="screen-content center">
+        <span class="arcane-tag">✦ CONCILIO DE LAS ESTRELLAS ✦</span>
+        <h1>Atlas Global de Academias</h1>
+        <p>Cartografía astral y enclaves de estudio repartidos por el mundo.</p>
+        <button type="button" class="btn-arcane" data-go-tab="academias">Invocar el Globo Arcano</button>
+      </div>
     </section>
 
-    <section id="sobre-mi">
-      <h2>Sobre mí</h2>
-      <p>Escribe aquí una breve descripción de tu proyecto o página.</p>
+    <!-- PESTAÑA 2: SOBRE MÍ -->
+    <section id="sobre-mi" class="tab-screen">
+      <div class="screen-content">
+        <span class="arcane-tag">✦ CRÓNICA DEL AUTOR ✦</span>
+        <h2>Sobre el proyecto</h2>
+        <p>Escribe aquí la esencia de tu obra o mundo mágico a pantalla completa, sin recuadros ni bordes de tarjeta.</p>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: ACADEMIAS (GLOBO ARCANO A PANTALLA COMPLETA) -->
+    <section id="academias" class="tab-screen globe-screen">
+      <div class="arcane-hud-bottom">
+        <span>✦ ESFERA ASTRAL // ENCLAVES CONSAGRADOS</span>
+        <span id="hudCoords">LAT 00.00° | LNG 00.00°</span>
+      </div>
+
+      <!-- Lienzo del globo ocupando el 100% de la pantalla -->
+      <div id="globeViz" aria-label="Globo mágico de academias"></div>
+
+      <!-- Viñeta y filigrana sutil de astrolabio -->
+      <div class="arcane-vignette" aria-hidden="true"></div>
+      <div class="astrolabe-ring" aria-hidden="true"></div>
+
+      <!-- Panel HUD mágico para la academia seleccionada -->
+      <aside id="academyDetail" class="academy-hud hidden" aria-live="polite">
+        <button id="closeAcademyBtn" type="button" aria-label="Cerrar pergamino">✕</button>
+        <span id="academyBadge" class="academy-badge">✦ ORDEN ARCANO</span>
+        <h3 id="academyName">Academia</h3>
+        <p id="academyCity" class="academy-city"></p>
+        <p id="academyDesc" class="academy-desc"></p>
+        <a id="academyLink" class="academy-link" href="#" target="_blank" rel="noopener">Cruzar el umbral &rarr;</a>
+      </aside>
+    </section>
+
+    <!-- PESTAÑA 4: LORE -->
+    <section id="lore" class="tab-screen">
+      <div class="screen-content">
+        <span class="arcane-tag">✦ LIBRO DE LOS ORÍGENES ✦</span>
+        <h2>Lore</h2>
+        <p>Escribe aquí las eras, linajes, escuelas mágicas y misterios de tu universo.</p>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 5: CONTACTO -->
+    <section id="contacto" class="tab-screen">
+      <div class="screen-content center">
+        <span class="arcane-tag">✦ MENSAJERÍA ETÉREA ✦</span>
+        <h2>Contacto</h2>
+        <p>Envía un cuervo o un mensaje a través del éter.</p>
+        <p class="copyright">&copy; 2026 Atlas Arcano. Todos los derechos reservados.</p>
+      </div>
     </section>
   </main>
-
-  <footer id="contacto">
-    <p>&copy; 2026 Mi sitio web. Todos los derechos reservados.</p>
-  </footer>
 
   <script src="js/app.js"></script>
 </body>

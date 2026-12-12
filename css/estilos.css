@@ -1,16 +1,18 @@
-/* 1. Variables de diseño para personalizar fácil */
+/* 1. Variables de diseño arcano */
 :root {
-  --bg-principal: #0b0f19;
-  --bg-tarjeta: rgba(255, 255, 255, 0.04);
-  --borde-sutil: rgba(255, 255, 255, 0.1);
-  --texto-principal: #f1f5f9;
-  --texto-secundario: #94a3b8;
-  --acento: #38bdf8;
-  --acento-2: #818cf8;
-  --radio: 16px;
+  --bg-principal: #0c0907;
+  --borde-dorado: rgba(212, 175, 95, 0.38);
+  --borde-sutil: rgba(212, 175, 95, 0.18);
+  --texto-principal: #f3ead8;
+  --texto-secundario: #c7b99e;
+  --oro: #d4af5f;
+  --granate: #7f1d2d;
+  --bosque: #1f4d3a;
+  --fuente-titulo: "Cinzel", Georgia, "Times New Roman", serif;
+  --fuente-cuerpo: "Cormorant Garamond", Georgia, serif;
 }
 
-/* 2. Reseteo básico y desplazamiento suave */
+/* 2. Reseteo básico */
 *,
 *::before,
 *::after {
@@ -19,141 +21,379 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
+html,
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--fuente-cuerpo);
   background-color: var(--bg-principal);
-  background-image:
-    radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 35%),
-    radial-gradient(circle at 85% 75%, rgba(129, 140, 248, 0.14), transparent 35%);
   color: var(--texto-principal);
   line-height: 1.65;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
 }
 
-/* 3. Barra de navegación flotante con efecto cristal (glassmorphism) */
+/* 3. Barra de navegación flotante superior */
 header {
-  position: sticky;
-  top: 1rem;
-  z-index: 100;
-  width: min(92%, 820px);
-  margin: 1rem auto 0;
-  background: rgba(15, 23, 42, 0.72);
+  position: fixed;
+  top: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  width: min(92%, 780px);
+  background: rgba(11, 9, 24, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--borde-sutil);
+  border: 1px solid var(--borde-dorado);
   border-radius: 999px;
-  padding: 0.75rem 1.5rem;
+  padding: 0.7rem 1.5rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
 }
 
 nav {
   display: flex;
   justify-content: center;
-  gap: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
 }
 
 nav a {
+  font-family: var(--fuente-titulo);
   color: var(--texto-secundario);
   text-decoration: none;
-  font-weight: 500;
-  font-size: 0.95rem;
-  transition: color 0.25s ease, transform 0.25s ease;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
 }
 
-nav a:hover {
-  color: var(--acento);
-  transform: translateY(-1px);
+nav a:hover,
+nav a.active {
+  color: var(--oro);
+  text-shadow: 0 0 12px rgba(226, 184, 87, 0.45);
 }
 
-/* 4. Contenedor principal y secciones estilo tarjeta */
+/* 4. Pestañas a pantalla completa (sin tarjetas) */
 main {
-  flex: 1;
-  width: min(92%, 820px);
-  margin: 3.5rem auto;
-  display: flex;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+.tab-screen {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: none;
   flex-direction: column;
-  gap: 2rem;
+  justify-content: center;
+  padding: 6rem 8vw 3rem;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(167, 139, 250, 0.13), transparent 42%),
+    radial-gradient(circle at 80% 75%, rgba(94, 234, 212, 0.1), transparent 42%),
+    var(--bg-principal);
+  overflow-y: auto;
 }
 
-section {
-  background: var(--bg-tarjeta);
-  border: 1px solid var(--borde-sutil);
-  border-radius: var(--radio);
-  padding: 2.5rem 2rem;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+.tab-screen.active {
+  display: flex;
+  animation: arcaneReveal 0.35s ease-out;
 }
 
-section:hover {
-  transform: translateY(-4px);
-  border-color: rgba(56, 189, 248, 0.35);
-  box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.6);
+@keyframes arcaneReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* Primera sección destacada tipo Hero */
-main section:first-child {
+.screen-content {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.screen-content.center {
   text-align: center;
-  padding: 4rem 2rem;
 }
 
-/* 5. Tipografía con degradado */
+.screen-content.center p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 5. Tipografía mágica */
+.arcane-tag {
+  display: inline-block;
+  font-family: var(--fuente-titulo);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  color: var(--oro);
+  margin-bottom: 0.8rem;
+}
+
 h1 {
-  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: 0.04em;
   line-height: 1.15;
-  margin-bottom: 1rem;
-  background: linear-gradient(135deg, #ffffff 30%, var(--acento) 75%, var(--acento-2));
+  margin-bottom: 1.1rem;
+  background: linear-gradient(135deg, #fff8e7 25%, var(--oro) 65%, var(--amatista));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 h2 {
-  font-size: 1.5rem;
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
   font-weight: 700;
-  margin-bottom: 0.75rem;
+  letter-spacing: 0.03em;
+  margin-bottom: 1rem;
   color: var(--texto-principal);
 }
 
 p {
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
   color: var(--texto-secundario);
-  font-size: 1.05rem;
   max-width: 60ch;
 }
 
-main section:first-child p {
-  margin: 0 auto;
+.btn-arcane {
+  margin-top: 2.2rem;
+  padding: 0.85rem 1.8rem;
+  font-family: var(--fuente-titulo);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #120d1d;
+  background: linear-gradient(135deg, var(--oro), #f7d582);
+  border: 1px solid rgba(255, 248, 231, 0.5);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(226, 184, 87, 0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* 6. Pie de página */
-footer {
-  text-align: center;
-  padding: 2rem 1rem;
-  border-top: 1px solid var(--borde-sutil);
-  margin-top: auto;
+.btn-arcane:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 32px rgba(226, 184, 87, 0.55);
 }
 
-footer p {
-  margin: 0 auto;
-  font-size: 0.9rem;
+.copyright {
+  margin-top: 2.5rem;
+  font-size: 1rem;
+  opacity: 0.75;
 }
 
-/* 7. Ajustes para móviles */
-@media (max-width: 600px) {
-  nav {
-    gap: 1.25rem;
+/* 6. Globo mágico a pantalla completa */
+.globe-screen {
+  padding: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #261e14 0%, #090705 76%);
+}
+
+#globeViz {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Anillo sutil de astrolabio alrededor del centro */
+.astrolabe-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(76vmin, 680px);
+  height: min(76vmin, 680px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px dashed rgba(212, 175, 95, 0.28);
+  pointer-events: none;
+  z-index: 5;
+  animation: slowSpin 110s linear infinite;
+}
+
+.astrolabe-ring::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(167, 139, 250, 0.15);
+}
+
+@keyframes slowSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.arcane-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background: radial-gradient(circle at center, transparent 52%, rgba(5, 4, 12, 0.72) 100%);
+}
+
+.arcane-hud-bottom {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.75rem;
+  right: 1.75rem;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--fuente-titulo);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: rgba(226, 87, 173, 0.78);
+  pointer-events: none;
+}
+
+/* Marcadores tipo sigilo / estrella en el globo */
+.academy-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.78rem;
+  background: rgba(20, 15, 10, 0.9);
+  color: #f8eed8;
+  border: 1px solid #e6cfa0;
+  border-radius: 999px;
+  font-family: var(--fuente-titulo);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.academy-marker::before {
+  content: "✦";
+  color: var(--oro);
+  font-size: 0.75rem;
+}
+
+.academy-marker:hover,
+.academy-marker.is-active {
+  background: rgba(226, 184, 87, 0.92);
+  color: #120d1d;
+  border-color: #fff8e7;
+  font-weight: 700;
+  transform: scale(1.08);
+}
+
+.academy-marker:hover::before,
+.academy-marker.is-active::before {
+  color: #120d1d;
+}
+
+/* HUD flotante mágico de la academia */
+.academy-hud {
+  position: absolute;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  width: min(350px, 88vw);
+  background: rgba(18, 13, 9, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--borde-dorado);
+  border-radius: 6px;
+  padding: 1.6rem;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7), inset 0 0 24px rgba(212, 175, 95, 0.06);
+}
+
+.academy-hud.hidden {
+  display: none;
+}
+
+#closeAcademyBtn {
+  position: absolute;
+  top: 0.9rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: var(--oro);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.academy-badge {
+  display: inline-block;
+  font-family: var(--fuente-titulo);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--astral);
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+#academyName {
+  font-family: var(--fuente-titulo);
+  font-size: 1.3rem;
+  color: #fff8e7;
+  margin-bottom: 0.25rem;
+}
+
+.academy-city {
+  font-family: var(--fuente-titulo);
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  color: var(--oro);
+  margin-bottom: 0.9rem;
+}
+
+.academy-desc {
+  font-size: 1.12rem;
+  color: var(--texto-secundario);
+  margin-bottom: 1.3rem;
+}
+
+.academy-link {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  font-family: var(--fuente-titulo);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #120d1d;
+  background: linear-gradient(135deg, var(--oro), #f7d582);
+  border-radius: 999px;
+}
+
+.academy-link:hover {
+  filter: brightness(1.06);
+}
+
+/* 7. Móviles */
+@media (max-width: 640px) {
+  .academy-hud {
+    top: auto;
+    bottom: 3rem;
+    right: 50%;
+    transform: translateX(50%);
   }
 
-  section {
-    padding: 1.75rem 1.25rem;
-  }
-
-  main section:first-child {
-    padding: 2.75rem 1.25rem;
+  .arcane-hud-bottom {
+    font-size: 0.65rem;
   }
 }
