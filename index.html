@@ -16,6 +16,7 @@
       <a href="#inicio" class="nav-link active" data-tab="inicio">Inicio</a>
       <a href="#sobre-mi" class="nav-link" data-tab="sobre-mi">Sobre mí</a>
       <a href="#academias" class="nav-link" data-tab="academias">Academias</a>
+      <a href="#quiz" class="nav-link" data-tab="quiz">Quiz</a>
       <a href="#lore" class="nav-link" data-tab="lore">Lore</a>
       <a href="#redes" class="nav-link" data-tab="redes">Redes Sociales</a>
 
@@ -28,13 +29,45 @@
   <main>
     <!-- PESTAÑA 1: INICIO -->
     <section id="inicio" class="tab-screen active">
-      <div class="screen-content center">
-        <span class="arcane-tag">✦ CONCILIO DE LAS ESTRELLAS ✦</span>
-        <h1>Atlas Global de Academias</h1>
-        <p>Cartografía astral y enclaves de estudio repartidos por el mundo.</p>
-        <button type="button" class="btn-arcane" data-go-tab="academias">Invocar el Globo Arcano</button>
-      </div>
-    </section>
+          <div class="screen-content center">
+            <button type="button" class="btn-arcane btn-arcane--hero" data-go-tab="quiz">
+              Comenzar el Quiz
+            </button>
+
+            <article class="news-card" aria-label="Novedades y últimas noticias">
+              <div class="news-card__header">
+                <span class="news-card__tag">✦ ÚLTIMAS NOVEDADES ✦</span>
+                <h2 class="news-card__title">Crónicas y noticias</h2>
+              </div>
+
+              <div class="news-grid">
+                <article class="mini-news-card">
+                  <span class="mini-news-card__date">Diciembre 2026</span>
+                  <h3 class="mini-news-card__title">Quiz de afinidad arcana</h3>
+                  <p class="mini-news-card__text">
+                    Ya puedes acceder al quiz desde el menú o el botón principal para descubrir tu rama.
+                  </p>
+                </article>
+
+                <article class="mini-news-card">
+                  <span class="mini-news-card__date">Próximamente</span>
+                  <h3 class="mini-news-card__title">Edición en Amazon</h3>
+                  <p class="mini-news-card__text">
+                    El enlace de compra aparecerá habilitado en cuanto se abra la publicación oficial.
+                  </p>
+                </article>
+
+                <article class="mini-news-card">
+                  <span class="mini-news-card__date">Cartografía</span>
+                  <h3 class="mini-news-card__title">Nuevos enclaves en el globo</h3>
+                  <p class="mini-news-card__text">
+                    Explora las academias marcadas sobre el pergamino y el océano en la pestaña Academias.
+                  </p>
+                </article>
+              </div>
+            </article>
+          </div>
+        </section>
 
     <!-- PESTAÑA 2: SOBRE MÍ -->
     <section id="sobre-mi" class="tab-screen">
@@ -70,7 +103,36 @@
       </aside>
     </section>
 
-    <!-- PESTAÑA 4: LORE -->
+    <!-- PESTAÑA 4: QUIZ -->
+    <section id="quiz" class="tab-screen">
+      <div class="screen-content center">
+        <span class="arcane-tag">✦ PRUEBA DE INICIACIÓN ✦</span>
+        <h2>Quiz</h2>
+
+        <div class="quiz-box" role="region" aria-label="Cuestionario arcano">
+          <div class="quiz-progress-wrap">
+            <div class="quiz-meta">
+              <span id="quizCounter" class="quiz-counter">Pregunta 1 de 3</span>
+              <span id="quizAnsweredCount" class="quiz-answered">0/3 respondidas</span>
+            </div>
+            <div class="quiz-progress-bar" aria-hidden="true">
+              <div id="quizProgressFill" class="quiz-progress-fill"></div>
+            </div>
+          </div>
+
+          <h3 id="quizQuestion" class="quiz-question">Cargando pregunta...</h3>
+
+          <div id="quizOptions" class="quiz-options" role="radiogroup" aria-labelledby="quizQuestion"></div>
+
+          <div class="quiz-actions">
+            <button type="button" id="quizPrevBtn" class="quiz-btn quiz-btn--secondary">Anterior</button>
+            <button type="button" id="quizNextBtn" class="quiz-btn">Siguiente</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 5: LORE -->
     <section id="lore" class="tab-screen">
       <div class="screen-content">
         <span class="arcane-tag">✦ LIBRO DE LOS ORÍGENES ✦</span>
@@ -79,8 +141,8 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 5: REDES -->
-<section id="redes" class="tab-screen">
+    <!-- PESTAÑA 6: REDES -->
+    <section id="redes" class="tab-screen">
       <div class="screen-content center">
         <span class="arcane-tag">✦ CRÓNICAS Y AVANCES ✦</span>
         <h2>Redes Sociales</h2>
@@ -111,14 +173,14 @@
             <span>Libro en Amazon</span>
             <span class="link-tooltip" role="status" aria-live="polite">No disponible</span>
           </a>
-          </a>
         </div>
-
-        <p class="copyright">&copy; 2026 Atlas Arcano. Todos los derechos reservados.</p>
       </div>
     </section>
   </main>
 
+  <footer class="global-footer">
+    <p class="copyright">&copy; 2026 Atlas Arcano. Todos los derechos reservados.</p>
+  </footer>
   <script src="js/app.js"></script>
 </body>
 </html>

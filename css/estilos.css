@@ -6,6 +6,8 @@
   --texto-principal: #f3ead8;
   --texto-secundario: #c7b99e;
   --oro: #d4af5f;
+  --amatista: #a78bfa;
+  --astral: #5eead4;
   --granate: #7f1d2d;
   --bosque: #1f4d3a;
   --fuente-titulo: "Cinzel", Georgia, "Times New Roman", serif;
@@ -97,7 +99,7 @@ nav a.active {
   text-shadow: 0 0 12px rgba(226, 184, 87, 0.45);
 }
 
-/* 4. Pestañas a pantalla completa (sin tarjetas) */
+/* 4. Pestañas a pantalla completa */
 main {
   width: 100vw;
   height: 100vh;
@@ -112,7 +114,7 @@ main {
   display: none;
   flex-direction: column;
   justify-content: center;
-  padding: 6rem 8vw 3rem;
+  padding: 5.5rem 8vw 3.5rem;
   background:
     radial-gradient(circle at 20% 25%, rgba(167, 139, 250, 0.13), transparent 42%),
     radial-gradient(circle at 80% 75%, rgba(94, 234, 212, 0.1), transparent 42%),
@@ -151,7 +153,7 @@ main {
   margin-right: auto;
 }
 
-/* 5. Tipografía mágica */
+/* 5. Tipografía mágica y botones */
 .arcane-tag {
   display: inline-block;
   font-family: var(--fuente-titulo);
@@ -211,13 +213,90 @@ p {
   box-shadow: 0 0 32px rgba(226, 184, 87, 0.55);
 }
 
-.copyright {
-  margin-top: 2.5rem;
-  font-size: 1rem;
-  opacity: 0.75;
+.btn-arcane--hero {
+  margin-top: 0;
+  padding: 1.15rem 2.6rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  box-shadow: 0 0 30px rgba(212, 175, 95, 0.38);
 }
 
-/* 6. Globo mágico a pantalla completa */
+/* 6. Card de novedades con mini-cards en Inicio */
+.news-card {
+  width: min(820px, 100%);
+  margin: 1.5rem auto 0;
+  padding: 1.4rem 1.6rem;
+  text-align: left;
+  background: rgba(18, 13, 9, 0.84);
+  border: 1px solid var(--borde-dorado);
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(212, 175, 95, 0.05);
+}
+
+.news-card__header {
+  margin-bottom: 1.1rem;
+}
+
+.news-card__tag {
+  display: inline-block;
+  font-family: var(--fuente-titulo);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--oro);
+  margin-bottom: 0.3rem;
+}
+
+.news-card__title {
+  font-family: var(--fuente-titulo);
+  font-size: 1.35rem;
+  color: #fff8e7;
+  margin-bottom: 0;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.mini-news-card {
+  padding: 1rem 1.1rem;
+  background: rgba(12, 9, 7, 0.78);
+  border: 1px solid var(--borde-sutil);
+  border-radius: 8px;
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+
+.mini-news-card:hover {
+  border-color: var(--borde-dorado);
+  transform: translateY(-2px);
+}
+
+.mini-news-card__date {
+  display: block;
+  font-family: var(--fuente-titulo);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--oro);
+  margin-bottom: 0.35rem;
+}
+
+.mini-news-card__title {
+  font-family: var(--fuente-titulo);
+  font-size: 1rem;
+  color: #fff8e7;
+  margin-bottom: 0.35rem;
+}
+
+.mini-news-card__text {
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--texto-secundario);
+  max-width: none;
+}
+
+/* 7. Globo mágico a pantalla completa */
 .globe-screen {
   padding: 0;
   overflow: hidden;
@@ -273,7 +352,7 @@ p {
 
 .arcane-hud-bottom {
   position: absolute;
-  bottom: 1.25rem;
+  bottom: 2.35rem;
   left: 1.75rem;
   right: 1.75rem;
   z-index: 20;
@@ -408,21 +487,203 @@ p {
   filter: brightness(1.06);
 }
 
-/* 7. Móviles */
-@media (max-width: 640px) {
-  .academy-hud {
-    top: auto;
-    bottom: 3rem;
-    right: 50%;
-    transform: translateX(50%);
-  }
-
-  .arcane-hud-bottom {
-    font-size: 0.65rem;
-  }
+/* 8. Quiz: una pregunta con 4 opciones, progreso y selector */
+.quiz-box {
+  width: min(640px, 100%);
+  margin: 1.25rem auto 0;
+  padding: 1.75rem 1.85rem;
+  text-align: left;
+  background: rgba(18, 13, 9, 0.86);
+  border: 1px solid var(--borde-dorado);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), inset 0 0 24px rgba(212, 175, 95, 0.05);
 }
 
-/* Enlaces de Redes Sociales y Libro */
+.quiz-progress-wrap {
+  margin-bottom: 1rem;
+}
+
+.quiz-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.quiz-counter {
+  font-family: var(--fuente-titulo);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--oro);
+}
+
+.quiz-answered {
+  font-family: var(--fuente-titulo);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--texto-secundario);
+}
+
+.quiz-progress-bar {
+  width: 100%;
+  height: 6px;
+  margin-top: 0.5rem;
+  background: rgba(212, 175, 95, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--oro), #f7d582);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.quiz-jump-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--borde-sutil);
+}
+
+.quiz-jump-label {
+  font-family: var(--fuente-titulo);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+}
+
+.quiz-jump-select {
+  min-width: 185px;
+  padding: 0.42rem 0.75rem;
+  font-family: var(--fuente-titulo);
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  color: #fff8e7;
+  background-color: #140f0b;
+  border: 1px solid var(--borde-dorado);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.quiz-jump-select:focus {
+  outline: none;
+  border-color: var(--oro);
+  box-shadow: 0 0 12px rgba(212, 175, 95, 0.25);
+}
+
+.quiz-question {
+  font-family: var(--fuente-titulo);
+  font-size: 1.35rem;
+  line-height: 1.35;
+  color: #fff8e7;
+  margin-bottom: 1.3rem;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.quiz-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1.1rem;
+  text-align: left;
+  font-family: var(--fuente-cuerpo);
+  font-size: 1.15rem;
+  color: var(--texto-principal);
+  background: rgba(12, 9, 7, 0.78);
+  border: 1px solid var(--borde-sutil);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.quiz-option:hover {
+  border-color: var(--borde-dorado);
+  background: rgba(212, 175, 95, 0.08);
+  transform: translateX(3px);
+}
+
+.quiz-option.is-selected {
+  border-color: var(--oro);
+  background: rgba(212, 175, 95, 0.18);
+  color: #fff8e7;
+  box-shadow: 0 0 18px rgba(212, 175, 95, 0.16);
+}
+
+.quiz-option__letter {
+  flex-shrink: 0;
+  width: 1.7rem;
+  height: 1.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fuente-titulo);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--oro);
+  border: 1px solid var(--borde-dorado);
+  border-radius: 50%;
+}
+
+.quiz-option.is-selected .quiz-option__letter {
+  background: var(--oro);
+  color: #120d1d;
+}
+
+.quiz-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--borde-sutil);
+}
+
+.quiz-btn {
+  padding: 0.7rem 1.45rem;
+  font-family: var(--fuente-titulo);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #120d1d;
+  background: linear-gradient(135deg, var(--oro), #f7d582);
+  border: 1px solid rgba(255, 248, 231, 0.45);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.quiz-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.quiz-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.quiz-btn--secondary {
+  color: var(--texto-principal);
+  background: rgba(12, 9, 7, 0.85);
+  border: 1px solid var(--borde-dorado);
+}
+
+/* 9. Enlaces de Redes Sociales y Libro + Tooltip */
 .social-links {
   display: flex;
   justify-content: center;
@@ -432,6 +693,7 @@ p {
 }
 
 .social-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -454,11 +716,6 @@ p {
   color: var(--oro);
   border-color: var(--oro);
   box-shadow: 0 0 22px rgba(212, 175, 95, 0.28);
-}
-
-/* Destacado dorado para el enlace del libro en Amazon */
-.social-link {
-  position: relative;
 }
 
 .link-tooltip {
@@ -484,7 +741,6 @@ p {
   z-index: 50;
 }
 
-/* Pequeña flecha apuntando hacia el enlace */
 .link-tooltip::after {
   content: "";
   position: absolute;
@@ -498,4 +754,51 @@ p {
 .social-link.show-tooltip .link-tooltip {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+/* 10. Pie de página global visible en todas las pestañas */
+.global-footer {
+  position: fixed;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 150;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+}
+
+.global-footer .copyright {
+  margin: 0 auto;
+  max-width: none;
+  font-family: var(--fuente-titulo);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--texto-secundario);
+  opacity: 0.72;
+}
+
+/* 11. Responsivo */
+@media (max-width: 760px) {
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .academy-hud {
+    top: auto;
+    bottom: 4rem;
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  .arcane-hud-bottom {
+    font-size: 0.65rem;
+  }
+
+  .quiz-jump-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
