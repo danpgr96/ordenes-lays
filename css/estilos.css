@@ -469,24 +469,6 @@ p {
   margin-bottom: 1.3rem;
 }
 
-.academy-link {
-  display: inline-block;
-  padding: 0.55rem 1.1rem;
-  font-family: var(--fuente-titulo);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: #120d1d;
-  background: linear-gradient(135deg, var(--oro), #f7d582);
-  border-radius: 999px;
-}
-
-.academy-link:hover {
-  filter: brightness(1.06);
-}
-
 /* 8. Quiz: una pregunta con 4 opciones, progreso y selector */
 .quiz-box {
   width: min(640px, 100%);
