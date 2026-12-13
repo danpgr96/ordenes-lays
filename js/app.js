@@ -1,194 +1,82 @@
-const academias = [
-  {
-    id: "veynhall",
-    name: "Veynhall",
-    city: "Dartmoor, Devon, Inglaterra",
-    category: "Reino Unido e Irlanda",
-    lat: 50.5719,
-    lng: -3.9206,
-    description: "Situada entre los páramos de Dartmoor, Veynhall es conocida por su arquitectura gótica, su tradición académica y su importancia en la historia de la sociedad resonante europea. Destaca por admitir cada año a numerosos estudiantes procedentes de familias no resonantes.",
-  },
-  {
-    id: "montreval",
-    name: "Montreval",
-    city: "Alpes franceses, Francia",
-    category: "Francia, Bélgica, Luxemburgo, Suiza francófona y Mónaco",
-    lat: 45.8326,
-    lng: 6.8652,
-    description: "Construida sobre una antigua fortaleza alpina, Montreval goza de un gran prestigio entre las familias resonantes europeas. Es especialmente reconocida por sus estudios de legislación, diplomacia y relaciones resonantes.",
-  },
-  {
-    id: "eichenwald",
-    name: "Eichenwald",
-    city: "Selva Negra, Alemania",
-    category: "Alemania, Austria, Países Bajos, Suiza germanófona, Liechtenstein, Polonia, Chequia, Eslovaquia y Hungría",
-    lat: 48.2785,
-    lng: 8.1518,
-    description: "Oculta entre los densos bosques de la Selva Negra, Eichenwald destaca por el rigor de su enseñanza y sus investigaciones sobre los fundamentos de la resonancia divina. Alberga una importante colección de artefactos y documentos académicos.",
-  },
-  {
-    id: "valdombra",
-    name: "Valdombra",
-    city: "Norte de Italia",
-    category: "Italia, Malta, San Marino, Ciudad del Vaticano y Suiza italiana",
-    lat: 45.4642,
-    lng: 9.19,
-    description: "Levantada sobre un antiguo complejo monástico, Valdombra conserva numerosas obras artísticas vinculadas a las divinidades. Es reconocida por sus estudios de historia divina, conservación de artefactos y manifestaciones artísticas de la resonancia.",
-  },
-{
-    id: "alcazar-de-arvena",
-    name: "Alcázar de Arvena",
-    city: "Norte de España",
-    category: "España, Portugal y Andorra",
-    lat: 43.185,
-    lng: -4.845,
-    description: "Ubicada en una antigua fortaleza rodeada de montañas, el Alcázar de Arvena conserva una estrecha relación con la historia resonante de la península ibérica. Destaca por su formación en defensa, contención y protección territorial.",
-  },
-  {
-    id: "veleska",
-    name: "Veleska",
-    city: "Montes Cárpatos, Rumanía",
-    category: "Rumanía, Moldavia, Ucrania, Bielorrusia, Rusia europea, países bálticos, Balcanes, Grecia, Turquía y Cáucaso",
-    lat: 45.9432,
-    lng: 24.9668,
-    description: "Aislada entre las montañas y los bosques de los Cárpatos, Veleska es conocida por sus extensos archivos sobre fenómenos resonantes poco comunes. Sus investigadores han dedicado generaciones al estudio de criaturas residuales y antiguas manifestaciones divinas.",
-  },
-  {
-    id: "skeldheim",
-    name: "Skeldheim",
-    city: "Montañas de Noruega",
-    category: "Noruega, Suecia, Finlandia, Dinamarca, Islandia y territorios nórdicos",
-    lat: 61.4667,
-    lng: 8.5667,
-    description: "Construida en una región montañosa de difícil acceso, Skeldheim integra las condiciones extremas de su entorno en la formación de sus estudiantes. Destaca por sus estudios de supervivencia, protección y aplicación de la resonancia en entornos naturales.",
-  },
-  {
-    id: "ravenscourt",
-    name: "Ravenscourt",
-    city: "Massachusetts, Estados Unidos",
-    category: "Estados Unidos y Canadá",
-    lat: 42.3736,
-    lng: -71.1097,
-    description: "Ravenscourt combina la arquitectura universitaria tradicional con instalaciones de investigación contemporáneas. Es conocida por su innovación académica y por estudiar la convivencia entre la resonancia divina y los avances tecnológicos de la sociedad humana.",
-  },
-  {
-    id: "xolantla",
-    name: "Xolantla",
-    city: "Centro de México",
-    category: "México, Centroamérica y Caribe",
-    lat: 19.4326,
-    lng: -99.1332,
-    description: "Rodeada de montañas y asentada sobre terrenos de gran valor histórico, Xolantla conserva un importante patrimonio resonante. Sus estudios se centran especialmente en los rituales, los artefactos y las antiguas manifestaciones de la resonancia divina en América.",
-  },
-  {
-    id: "auriverde",
-    name: "Auriverde",
-    city: "Sudeste de Brasil",
-    category: "Brasil, Argentina, Uruguay, Paraguay, Guyana, Surinam y Guayana Francesa",
-    lat: -22.9068,
-    lng: -43.1729,
-    description: "Integrada en un entorno de abundante vegetación, Auriverde cuenta con amplios terrenos destinados a la investigación y la formación práctica. Es reconocida por sus estudios de medicina resonante y de la interacción entre la resonancia y los organismos vivos.",
-  },
-  {
-    id: "intiwara",
-    name: "Intiwara",
-    city: "Cordillera de los Andes, Perú",
-    category: "Perú, Bolivia, Chile, Ecuador, Colombia y Venezuela",
-    lat: -13.1631,
-    lng: -72.545,
-    description: "Situada a gran altitud entre las montañas andinas, Intiwara destaca por sus investigaciones sobre la canalización resonante en condiciones ambientales extremas. Conserva numerosos registros históricos sobre las comunidades resonantes de Sudamérica.",
-  },
-  {
-    id: "abeni",
-    name: "Abeni",
-    city: "Ghana",
-    category: "África occidental y central",
-    lat: 5.6037,
-    lng: -0.187,
-    description: "Abeni es conocida por la conservación de testimonios históricos transmitidos durante generaciones, tanto de forma escrita como oral. Destaca por sus estudios de historia resonante, memoria colectiva y preservación del patrimonio cultural.",
-  },
-  {
-    id: "kisiwa",
-    name: "Kisiwa",
-    city: "Tanzania",
-    category: "África oriental y austral, Madagascar e islas africanas del Índico",
-    lat: -3.3869,
-    lng: 36.683,
-    description: "Con amplios espacios destinados a la investigación de campo, Kisiwa mantiene una estrecha relación con los ecosistemas que la rodean. Es reconocida por sus estudios de criaturas residuales, fenómenos naturales y protección de entornos resonantes.",
-  },
-  {
-    id: "qadira",
-    name: "Qadíra",
-    city: "Montes del Atlas, Marruecos",
-    category: "África septentrional y Oriente Medio, excepto Turquía y el Cáucaso",
-    lat: 31.0667,
-    lng: -7.9667,
-    description: "Resguardada entre las montañas del Atlas, Qadíra alberga una extensa colección de manuscritos procedentes de distintas civilizaciones resonantes. Destaca por sus investigaciones sobre lenguas antiguas, legislación histórica y artefactos divinos.",
-  },
-  {
-    id: "suryavana",
-    name: "Suryavana",
-    city: "Norte de India",
-    category: "India, Pakistán, Bangladesh, Nepal, Bután, Sri Lanka, Afganistán y Maldivas",
-    lat: 30.0869,
-    lng: 78.2676,
-    description: "Suryavana es especialmente reconocida por sus estudios sobre los procesos de canalización y el dominio consciente de la resonancia. Su formación concede una gran importancia a la comprensión de los límites físicos y mentales del resonante.",
-  },
-  {
-    id: "altan",
-    name: "Altan",
-    city: "Montes Altái, Kazajistán",
-    category: "Kazajistán, Uzbekistán, Turkmenistán, Kirguistán, Tayikistán, Mongolia y Rusia asiática",
-    lat: 49.948,
-    lng: 82.6285,
-    description: "Situada en una región montañosa alejada de los grandes núcleos urbanos, Altan destaca por sus programas de formación práctica. Sus estudiantes realizan numerosas actividades de orientación, exploración y aplicación de la resonancia en terrenos de difícil acceso.",
-  },
-  {
-    id: "tianlu",
-    name: "Tianlu",
-    city: "Montañas de China",
-    category: "China, Taiwán, Hong Kong y Macao",
-    lat: 30.2741,
-    lng: 120.1551,
-    description: "Distribuida entre distintos pabellones conectados por caminos y patios interiores, Tianlu posee una extensa tradición investigadora. Es reconocida por sus estudios de teoría resonante, contrarresonancia y perfeccionamiento de las modalidades de canalización.",
-  },
-  {
-    id: "seiryo",
-    name: "Seiryō",
-    city: "Japón",
-    category: "Japón, Corea del Sur y Corea del Norte",
-    lat: 35.0116,
-    lng: 135.7681,
-    description: "Seiryō combina construcciones tradicionales con instalaciones académicas contemporáneas. Destaca por sus investigaciones sobre la precisión de la canalización, la contención resonante y el desarrollo de técnicas que reduzcan el desgaste físico de sus estudiantes.",
-  },
-  {
-    id: "suwannara",
-    name: "Suwannara",
-    city: "Norte de Tailandia",
-    category: "Tailandia, Vietnam, Laos, Camboya, Myanmar, Malasia, Singapur, Indonesia, Filipinas, Brunéi y Timor Oriental",
-    lat: 18.7883,
-    lng: 98.9853,
-    description: "Rodeada de bosques tropicales, Suwannara es conocida por sus programas de investigación sobre medicina resonante, artefactos y fenómenos divinos. Su comunidad académica reúne numerosas tradiciones resonantes del Sudeste Asiático.",
-  },
-  {
-    id: "warrin",
-    name: "Warrin",
-    city: "Sudeste de Australia",
-    category: "Australia, Nueva Zelanda y demás territorios e islas de Oceanía",
-    lat: -35.2809,
-    lng: 149.13,
-    description: "Situada en una extensa reserva natural, Warrin dispone de grandes terrenos destinados a la experimentación resonante. Destaca por sus investigaciones sobre criaturas residuales, protección territorial y fenómenos resonantes en regiones aisladas.",
-  }
-];
-
-/* --- 1. NAVEGACIÓN POR PESTAÑAS A PANTALLA COMPLETA --- */
+/* --- REFERENCIAS AL DOM --- */
 const navLinks = document.querySelectorAll(".nav-link");
 const tabScreens = document.querySelectorAll(".tab-screen");
 const quickTabButtons = document.querySelectorAll("[data-go-tab]");
 
+const globeContainer = document.getElementById("globeViz");
+const detailPanel = document.getElementById("academyDetail");
+const closeBtn = document.getElementById("closeAcademyBtn");
+const hudCoords = document.getElementById("hudCoords");
+const badgeEl = document.getElementById("academyBadge");
+const nameEl = document.getElementById("academyName");
+const cityEl = document.getElementById("academyCity");
+const descEl = document.getElementById("academyDesc");
+
+const amazonBookLink = document.getElementById("amazonBookLink");
+const flagWrapper = document.getElementById("userCountryFlag");
+const flagImg = document.getElementById("userFlagImg");
+
+const quizCounterEl = document.getElementById("quizCounter");
+const quizAnsweredCountEl = document.getElementById("quizAnsweredCount");
+const quizProgressFillEl = document.getElementById("quizProgressFill");
+const quizQuestionEl = document.getElementById("quizQuestion");
+const quizOptionsEl = document.getElementById("quizOptions");
+const quizPrevBtn = document.getElementById("quizPrevBtn");
+const quizNextBtn = document.getElementById("quizNextBtn");
+
+/* --- ESTADO GLOBAL --- */
 let world = null;
+let activeMarkerEl = null;
+let tooltipTimeout = null;
+
+const letrasOpcion = ["A", "B", "C", "D", "E"];
+let indicePreguntaActual = 0;
+const respuestasUsuario = Array(preguntasQuiz.length).fill(null);
+
+const enlacesConfig = {
+  amazonLibro: {
+    bloqueado: true
+  }
+};
+
+/* --- NAVEGACIÓN Y REINICIO DE VISTAS --- */
+function reiniciarEstadoVistas() {
+  indicePreguntaActual = 0;
+  for (let i = 0; i < respuestasUsuario.length; i++) {
+    respuestasUsuario[i] = null;
+  }
+  if (quizProgressFillEl) {
+    quizProgressFillEl.style.width = "0%";
+  }
+  renderizarPreguntaQuiz();
+
+  if (detailPanel) {
+    detailPanel.classList.add("hidden");
+  }
+  if (activeMarkerEl) {
+    activeMarkerEl.classList.remove("is-active");
+    activeMarkerEl = null;
+  }
+  if (hudCoords) {
+    hudCoords.textContent = "LAT 00.00° | LNG 00.00°";
+  }
+  if (world) {
+    world.controls().autoRotate = true;
+    world.pointOfView({ lat: 42, lng: 0, altitude: 2.0 });
+  }
+
+  if (amazonBookLink) {
+    amazonBookLink.classList.remove("show-tooltip");
+  }
+
+  tabScreens.forEach((screen) => {
+    screen.scrollTop = 0;
+  });
+}
 
 function activarPestana(tabId) {
+  reiniciarEstadoVistas();
+
   tabScreens.forEach((screen) => {
     screen.classList.toggle("active", screen.id === tabId);
   });
@@ -204,6 +92,7 @@ function activarPestana(tabId) {
       world.width(window.innerWidth);
       world.height(window.innerHeight);
     }
+    centrarGloboDesdeBandera();
   }
 }
 
@@ -220,27 +109,13 @@ quickTabButtons.forEach((btn) => {
   });
 });
 
-/* --- 2. GLOBO ARCANO NO REALISTA --- */
-const globeContainer = document.getElementById("globeViz");
-const detailPanel = document.getElementById("academyDetail");
-const closeBtn = document.getElementById("closeAcademyBtn");
-const hudCoords = document.getElementById("hudCoords");
-
-const badgeEl = document.getElementById("academyBadge");
-const nameEl = document.getElementById("academyName");
-const cityEl = document.getElementById("academyCity");
-const descEl = document.getElementById("academyDesc");
-const linkEl = document.getElementById("academyLink");
-
-let activeMarkerEl = null;
-
+/* --- GLOBO ARCANO --- */
 function crearTexturaPergaminoYMar() {
   const canvas = document.createElement("canvas");
   canvas.width = 2048;
   canvas.height = 1024;
   const ctx = canvas.getContext("2d");
 
-  // Color inicial mientras cargan las imágenes (Azul Prusia apagado)
   ctx.fillStyle = "#1b354b";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -277,26 +152,23 @@ function crearTexturaPergaminoYMar() {
     const finalImg = ctx.createImageData(w, h);
     const out = finalImg.data;
 
-    // COLORES BASE (Ocre tostado + Azul Prusia)
     const tierraBase = { r: 168, g: 138, b: 96 };
-    const marBase    = { r: 27,  g: 53,  b: 75 };
+    const marBase = { r: 27, g: 53, b: 75 };
 
     for (let i = 0; i < waterData.length; i += 4) {
       const esTierra = waterData[i] < 128;
-      const relieve = topoData[i] / 255; // 0 (valle) a 1 (montaña)
-      const grano = (Math.random() - 0.5) * 14; // Textura sutil de papel viejo
+      const relieve = topoData[i] / 255;
+      const grano = (Math.random() - 0.5) * 14;
 
       if (esTierra) {
-        // Las cordilleras se oscurecen ligeramente como en un grabado antiguo
         const sombraRelieve = 1 - relieve * 0.28;
-        out[i]     = Math.min(255, Math.max(0, tierraBase.r * sombraRelieve + grano));
+        out[i] = Math.min(255, Math.max(0, tierraBase.r * sombraRelieve + grano));
         out[i + 1] = Math.min(255, Math.max(0, tierraBase.g * sombraRelieve + grano));
         out[i + 2] = Math.min(255, Math.max(0, tierraBase.b * sombraRelieve + grano));
         out[i + 3] = 255;
       } else {
-        // Ligera variación de profundidad en el océano
         const profundidad = 0.9 + relieve * 0.15;
-        out[i]     = Math.min(255, Math.max(0, marBase.r * profundidad + grano * 0.5));
+        out[i] = Math.min(255, Math.max(0, marBase.r * profundidad + grano * 0.5));
         out[i + 1] = Math.min(255, Math.max(0, marBase.g * profundidad + grano * 0.5));
         out[i + 2] = Math.min(255, Math.max(0, marBase.b * profundidad + grano * 0.5));
         out[i + 3] = 255;
@@ -326,13 +198,11 @@ function iniciarGloboArcano() {
     .showAtmosphere(true)
     .atmosphereColor("#d4af5f")
     .atmosphereAltitude(0.15)
-    // Ondas doradas pulsantes en cada academia
     .ringsData(academias)
     .ringColor(() => (t) => `rgba(212, 175, 95, ${1 - t})`)
     .ringMaxRadius(4)
     .ringPropagationSpeed(1.3)
     .ringRepeatPeriod(1700)
-    // Marcadores tipo sello / pergamino
     .htmlElementsData(academias)
     .htmlElement((academia) => {
       const el = document.createElement("button");
@@ -348,7 +218,6 @@ function iniciarGloboArcano() {
       return el;
     });
 
-  // Dejar el color del material en blanco para no alterar la textura de papel viejo y azul
   const globeMaterial = world.globeMaterial();
   globeMaterial.bumpScale = 4;
   globeMaterial.color.set("#ffffff");
@@ -385,16 +254,18 @@ function seleccionarAcademia(academia, markerEl) {
   detailPanel.classList.remove("hidden");
 }
 
-closeBtn.addEventListener("click", () => {
-  detailPanel.classList.add("hidden");
-  if (activeMarkerEl) {
-    activeMarkerEl.classList.remove("is-active");
-    activeMarkerEl = null;
-  }
-  if (world) {
-    world.controls().autoRotate = true;
-  }
-});
+if (closeBtn) {
+  closeBtn.addEventListener("click", () => {
+    detailPanel.classList.add("hidden");
+    if (activeMarkerEl) {
+      activeMarkerEl.classList.remove("is-active");
+      activeMarkerEl = null;
+    }
+    if (world) {
+      world.controls().autoRotate = true;
+    }
+  });
+}
 
 window.addEventListener("resize", () => {
   if (world) {
@@ -403,16 +274,7 @@ window.addEventListener("resize", () => {
   }
 });
 
-/* --- CONFIGURACIÓN DE ENLACES --- */
-const enlacesConfig = {
-  amazonLibro: {
-    bloqueado: true // cámbialo a false para que abra el enlace normal
-  }
-};
-
-const amazonBookLink = document.getElementById("amazonBookLink");
-let tooltipTimeout = null;
-
+/* --- ENLACES Y TOOLTIP --- */
 function mostrarTooltipEnlace(linkEl) {
   if (!linkEl) return;
   linkEl.classList.add("show-tooltip");
@@ -437,13 +299,9 @@ if (amazonBookLink) {
   });
 }
 
-/* --- DETECCIÓN DE BANDERA DEL PAÍS DEL VISITANTE --- */
-const flagWrapper = document.getElementById("userCountryFlag");
-const flagImg = document.getElementById("userFlagImg");
-
+/* --- BANDERA Y GEOLOCALIZACIÓN --- */
 function obtenerPaisNavegador() {
   const locale = navigator.languages?.[0] || navigator.language || "";
-  // Extrae el código de país de formatos como "es-ES", "es-419" o "en-US"
   try {
     const region = new Intl.Locale(locale).region;
     if (region && /^[A-Z]{2}$/.test(region)) {
@@ -456,51 +314,6 @@ function obtenerPaisNavegador() {
     }
   }
   return null;
-}
-
-function pintarBandera(codigoPais) {
-  if (!flagWrapper || !flagImg || !codigoPais) return;
-  const iso = codigoPais.toLowerCase();
-
-  let nombrePais = codigoPais.toUpperCase();
-  try {
-    const displayNames = new Intl.DisplayNames(["es"], { type: "region" });
-    nombrePais = displayNames.of(codigoPais.toUpperCase()) || nombrePais;
-  } catch (_) {}
-
-  flagImg.src = `https://flagcdn.com/w40/${iso}.png`;
-  flagImg.alt = `Bandera de ${nombrePais}`;
-  flagWrapper.title = nombrePais;
-  flagWrapper.setAttribute("aria-label", `Visitante desde ${nombrePais}`);
-  flagWrapper.classList.remove("hidden");
-}
-
-async function detectarBanderaUsuario() {
-  // Pintado instantáneo con el idioma/región del navegador
-  const paisLocal = obtenerPaisNavegador();
-  if (paisLocal) {
-    pintarBandera(paisLocal);
-  }
-
-  // 2. Refinado opcional con IP (por si el navegador está en en-US pero accede desde España, etc.)
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 2500);
-
-    const res = await fetch("https://ipwho.is/?fields=success,country_code", {
-      signal: controller.signal
-    });
-    clearTimeout(timeout);
-
-    if (res.ok) {
-      const data = await res.json();
-      if (data.success && data.country_code) {
-        pintarBandera(data.country_code);
-      }
-    }
-  } catch (_) {
-    // Si falla o está bloqueado, se mantiene el país detectado por navegador
-  }
 }
 
 async function centrarGloboDesdeBandera() {
@@ -526,57 +339,59 @@ async function centrarGloboDesdeBandera() {
         850
       );
     }
-  } catch (_) {
-    // Si falla la consulta, se queda en la vista por defecto
-  }
+  } catch (_) {}
 }
 
-detectarBanderaUsuario();
+function pintarBandera(codigoPais) {
+  if (!flagWrapper || !flagImg || !codigoPais) return;
+  const iso = codigoPais.toLowerCase();
 
-/* --- QUIZ ARCANO (PREGUNTAS DE PRUEBA + PROGRESO Y SELECTOR, SIN PUNTUACIÓN) --- */
-const preguntasQuiz = [
-  {
-    pregunta: "¿En qué tipo de enclave prefieres estudiar los secretos antiguos?",
-    opciones: [
-      "Un invernadero envuelto en niebla junto a un bosque viejo",
-      "Una torre alta abierta a las estrellas y constelaciones",
-      "Una biblioteca junto al mar batida por el viento",
-      "Un archivo subterráneo iluminado por lámparas de latón"
-    ]
-  },
-  {
-    pregunta: "¿Qué instrumento llevarías siempre contigo en una expedición?",
-    opciones: [
-      "Un herbario encuadernado en cuero y frascos de cristal",
-      "Un astrolabio de bronce y tablas astronómicas",
-      "Un compás grabado y tinta de oro",
-      "Una linterna de cristal y un cuaderno de notas"
-    ]
-  },
-  {
-    pregunta: "Cuando surge un enigma inesperado, ¿cuál es tu primer impulso?",
-    opciones: [
-      "Observar el entorno y buscar pistas en lo natural",
-      "Trazar conexiones y mirar el panorama completo",
-      "Probar una idea con intuición y decisión",
-      "Investigar los registros y antecedentes antes de actuar"
-    ]
+  let nombrePais = codigoPais.toUpperCase();
+  try {
+    const displayNames = new Intl.DisplayNames(["es"], { type: "region" });
+    nombrePais = displayNames.of(codigoPais.toUpperCase()) || nombrePais;
+  } catch (_) {}
+
+  flagImg.src = `https://flagcdn.com/w40/${iso}.png`;
+  flagImg.alt = `Bandera de ${nombrePais}`;
+  flagWrapper.title = nombrePais;
+  flagWrapper.setAttribute("aria-label", `Visitante desde ${nombrePais}`);
+  flagWrapper.classList.remove("hidden");
+
+  centrarGloboDesdeBandera();
+}
+
+async function detectarBanderaUsuario() {
+  const paisLocal = obtenerPaisNavegador();
+  if (paisLocal) {
+    pintarBandera(paisLocal);
   }
-];
 
-const quizCounterEl = document.getElementById("quizCounter");
-const quizAnsweredCountEl = document.getElementById("quizAnsweredCount");
-const quizProgressFillEl = document.getElementById("quizProgressFill");
-const quizQuestionEl = document.getElementById("quizQuestion");
-const quizOptionsEl = document.getElementById("quizOptions");
-const quizPrevBtn = document.getElementById("quizPrevBtn");
-const quizNextBtn = document.getElementById("quizNextBtn");
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2500);
 
-const letrasOpcion = ["A", "B", "C", "D"];
-let indicePreguntaActual = 0;
-const respuestasUsuario = Array(preguntasQuiz.length).fill(null);
+    const res = await fetch("https://ipwho.is/?fields=success,country_code", {
+      signal: controller.signal
+    });
+    clearTimeout(timeout);
 
-function actualizarSelectorYProgreso() {
+    if (res.ok) {
+      const data = await res.json();
+      if (data.success && data.country_code) {
+        pintarBandera(data.country_code);
+      }
+    }
+  } catch (_) {}
+}
+
+/* --- QUIZ ARCANO --- */
+function obtenerLetraOpcion(idx) {
+  if (letrasOpcion[idx]) return letrasOpcion[idx];
+  return String.fromCharCode(65 + idx);
+}
+
+function actualizarProgresoQuiz() {
   const total = preguntasQuiz.length;
   const respondidas = respuestasUsuario.filter((r) => r !== null).length;
 
@@ -595,6 +410,14 @@ function renderizarPreguntaQuiz() {
 
   const total = preguntasQuiz.length;
   const actual = preguntasQuiz[indicePreguntaActual];
+  const maxOpciones = actual.opciones.length;
+
+  if (
+    respuestasUsuario[indicePreguntaActual] !== null &&
+    respuestasUsuario[indicePreguntaActual] >= maxOpciones
+  ) {
+    respuestasUsuario[indicePreguntaActual] = null;
+  }
 
   quizCounterEl.textContent = `Pregunta ${indicePreguntaActual + 1} de ${total}`;
   quizQuestionEl.textContent = actual.pregunta;
@@ -612,7 +435,7 @@ function renderizarPreguntaQuiz() {
 
     const letraSpan = document.createElement("span");
     letraSpan.className = "quiz-option__letter";
-    letraSpan.textContent = letrasOpcion[idx] || String(idx + 1);
+    letraSpan.textContent = obtenerLetraOpcion(idx);
 
     const textoSpan = document.createElement("span");
     textoSpan.textContent = textoOpcion;
@@ -628,7 +451,7 @@ function renderizarPreguntaQuiz() {
     quizOptionsEl.appendChild(btn);
   });
 
-  actualizarSelectorYProgreso();
+  actualizarProgresoQuiz();
 
   if (quizPrevBtn) {
     quizPrevBtn.disabled = indicePreguntaActual === 0;
@@ -659,63 +482,6 @@ if (quizNextBtn) {
   });
 }
 
+/* --- INICIALIZACIÓN --- */
+detectarBanderaUsuario();
 renderizarPreguntaQuiz();
-
-function reiniciarEstadoVistas() {
-  // 1. Reiniciar el Quiz (respuestas vacías, pregunta 1 y barra a cero)
-  indicePreguntaActual = 0;
-  for (let i = 0; i < respuestasUsuario.length; i++) {
-    respuestasUsuario[i] = null;
-  }
-  if (quizProgressFillEl) {
-    quizProgressFillEl.style.width = "0%";
-  }
-  renderizarPreguntaQuiz();
-
-  // 2. Cerrar el panel de academia y restaurar marcador/rotación del globo
-  if (detailPanel) {
-    detailPanel.classList.add("hidden");
-  }
-  if (activeMarkerEl) {
-    activeMarkerEl.classList.remove("is-active");
-    activeMarkerEl = null;
-  }
-  if (hudCoords) {
-    hudCoords.textContent = "LAT 00.00° | LNG 00.00°";
-  }
-  if (world) {
-    world.controls().autoRotate = true;
-    world.pointOfView({ lat: 42, lng: 0, altitude: 2.0 });
-  }
-
-  // 3. Ocultar tooltip de enlaces si estaba visible
-  if (amazonBookLink) {
-    amazonBookLink.classList.remove("show-tooltip");
-  }
-
-  // 4. Devolver el scroll de cualquier pestaña arriba del todo
-  tabScreens.forEach((screen) => {
-    screen.scrollTop = 0;
-  });
-}
-
-function activarPestana(tabId) {
-  reiniciarEstadoVistas();
-
-  tabScreens.forEach((screen) => {
-    screen.classList.toggle("active", screen.id === tabId);
-  });
-
-  navLinks.forEach((link) => {
-    link.classList.toggle("active", link.dataset.tab === tabId);
-  });
-
-  if (tabId === "academias") {
-    if (!world) {
-      iniciarGloboArcano();
-    } else {
-      world.width(window.innerWidth);
-      world.height(window.innerHeight);
-    }
-  }
-}
