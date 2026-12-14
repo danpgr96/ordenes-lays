@@ -108,7 +108,86 @@
         <span class="arcane-tag">✦ PRUEBA DE INICIACIÓN ✦</span>
         <h2>Quiz</h2>
 
-        <div class="quiz-box" role="region" aria-label="Cuestionario arcano">
+        <!-- PASO PREVIO: NOMBRE Y PAÍS -->
+        <div id="quizIntroStep" class="quiz-box" role="region" aria-label="Registro de iniciado">
+          <p class="quiz-intro-hint">
+            Indica tu nombre y confirma tu país de origen antes de comenzar las preguntas.
+          </p>
+
+          <form id="quizIdentityForm" class="quiz-identity-form" novalidate>
+            <div class="quiz-field">
+              <label for="quizNameInput" class="quiz-field__label">Nombre</label>
+              <input
+                type="text"
+                id="quizNameInput"
+                name="quizName"
+                class="quiz-input"
+                placeholder="Introduce tu nombre..."
+                autocomplete="name"
+                maxlength="60"
+              />
+            </div>
+
+            <div class="quiz-field">
+              <label for="quizCountryBtn" class="quiz-field__label">País</label>
+              <div id="quizCountryPicker" class="quiz-country-picker">
+                <button
+                  type="button"
+                  id="quizCountryBtn"
+                  class="quiz-select quiz-country-btn"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                >
+                  <span class="quiz-country-btn__value">
+                    <img
+                      id="quizSelectedFlagImg"
+                      class="quiz-country-flag hidden"
+                      src=""
+                      alt=""
+                      width="20"
+                      height="15"
+                    />
+                    <span id="quizCountryBtnText">Selecciona un país...</span>
+                  </span>
+                  <span class="quiz-country-btn__arrow" aria-hidden="true">▾</span>
+                </button>
+                <div
+                  id="quizCountryMenu"
+                  class="quiz-country-menu hidden"
+                  role="listbox"
+                  aria-label="Listado de países"
+                ></div>
+                <select id="quizCountrySelect" name="quizCountry" class="sr-only" tabindex="-1" aria-hidden="true">
+                  <option value="">Selecciona un país...</option>
+                </select>
+              </div>
+            </div>
+          </form>
+
+          <p id="quizIdentityError" class="quiz-error hidden" role="alert"></p>
+
+          <div class="quiz-actions quiz-actions--start">
+            <button type="button" id="quizStartBtn" class="quiz-btn">Comenzar preguntas</button>
+          </div>
+        </div>
+
+        <!-- BLOQUE DE PREGUNTAS (TRAS RELLENAR NOMBRE Y PAÍS) -->
+        <div id="quizQuestionsStep" class="quiz-box hidden" role="region" aria-label="Cuestionario arcano">
+          <div id="quizPlayerHeader" class="quiz-player-banner" aria-live="polite">
+            <span id="quizPlayerName" class="quiz-player-name"></span>
+            <span class="quiz-player-location">
+              <img
+                id="quizPlayerFlagImg"
+                class="quiz-player-flag hidden"
+                src=""
+                alt=""
+                width="22"
+                height="16"
+              />
+              <span id="quizPlayerCountry" class="quiz-player-country"></span>
+            </span>
+          </div>
+
           <div class="quiz-progress-wrap">
             <div class="quiz-meta">
               <span id="quizCounter" class="quiz-counter">Pregunta 1 de 3</span>

@@ -1,4 +1,4 @@
-/* --- REFERENCIAS AL DOM --- */
+/* REFERENCIAS */
 const navLinks = document.querySelectorAll(".nav-link");
 const tabScreens = document.querySelectorAll(".tab-screen");
 const quickTabButtons = document.querySelectorAll("[data-go-tab]");
@@ -16,6 +16,19 @@ const amazonBookLink = document.getElementById("amazonBookLink");
 const flagWrapper = document.getElementById("userCountryFlag");
 const flagImg = document.getElementById("userFlagImg");
 
+const quizIntroStep = document.getElementById("quizIntroStep");
+const quizQuestionsStep = document.getElementById("quizQuestionsStep");
+const quizIdentityForm = document.getElementById("quizIdentityForm");
+const quizNameInput = document.getElementById("quizNameInput");
+const quizCountrySelect = document.getElementById("quizCountrySelect");
+const quizSelectedFlagImg = document.getElementById("quizSelectedFlagImg");
+const quizIdentityError = document.getElementById("quizIdentityError");
+const quizStartBtn = document.getElementById("quizStartBtn");
+
+const quizPlayerNameEl = document.getElementById("quizPlayerName");
+const quizPlayerFlagImgEl = document.getElementById("quizPlayerFlagImg");
+const quizPlayerCountryEl = document.getElementById("quizPlayerCountry");
+
 const quizCounterEl = document.getElementById("quizCounter");
 const quizAnsweredCountEl = document.getElementById("quizAnsweredCount");
 const quizProgressFillEl = document.getElementById("quizProgressFill");
@@ -24,7 +37,11 @@ const quizOptionsEl = document.getElementById("quizOptions");
 const quizPrevBtn = document.getElementById("quizPrevBtn");
 const quizNextBtn = document.getElementById("quizNextBtn");
 
-/* --- ESTADO GLOBAL --- */
+const quizCountryPicker = document.getElementById("quizCountryPicker");
+const quizCountryBtn = document.getElementById("quizCountryBtn");
+const quizCountryBtnText = document.getElementById("quizCountryBtnText");
+const quizCountryMenu = document.getElementById("quizCountryMenu");
+
 let world = null;
 let activeMarkerEl = null;
 let tooltipTimeout = null;
@@ -33,13 +50,58 @@ const letrasOpcion = ["A", "B", "C", "D", "E"];
 let indicePreguntaActual = 0;
 const respuestasUsuario = Array(preguntasQuiz.length).fill(null);
 
+const CODIGOS_PAISES_ISO2 = [
+  "AD", "AE", "AF", "AG", "AI", "AL", "AM", "AO", "AQ", "AR", "AS", "AT", "AU", "AW", "AX", "AZ",
+  "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BL", "BM", "BN", "BO", "BQ", "BR", "BS", "BT", "BV", "BW", "BY", "BZ",
+  "CA", "CC", "CD", "CF", "CG", "CH", "CI", "CK", "CL", "CM", "CN", "CO", "CR", "CU", "CV", "CW", "CX", "CY", "CZ",
+  "DE", "DJ", "DK", "DM", "DO", "DZ",
+  "EC", "EE", "EG", "EH", "ER", "ES", "ET",
+  "FI", "FJ", "FK", "FM", "FO", "FR",
+  "GA", "GB", "GD", "GE", "GF", "GG", "GH", "GI", "GL", "GM", "GN", "GP", "GQ", "GR", "GS", "GT", "GU", "GW", "GY",
+  "HK", "HM", "HN", "HR", "HT", "HU",
+  "ID", "IE", "IL", "IM", "IN", "IO", "IQ", "IR", "IS", "IT",
+  "JE", "JM", "JO", "JP",
+  "KE", "KG", "KH", "KI", "KM", "KN", "KP", "KR", "KW", "KY", "KZ",
+  "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY",
+  "MA", "MC", "MD", "ME", "MF", "MG", "MH", "MK", "ML", "MM", "MN", "MO", "MP", "MQ", "MR", "MS", "MT", "MU", "MV", "MW", "MX", "MY", "MZ",
+  "NA", "NC", "NE", "NF", "NG", "NI", "NL", "NO", "NP", "NR", "NU", "NZ",
+  "OM",
+  "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PM", "PN", "PR", "PS", "PT", "PW", "PY",
+  "QA",
+  "RE", "RO", "RS", "RU", "RW",
+  "SA", "SB", "SC", "SD", "SE", "SG", "SH", "SI", "SJ", "SK", "SL", "SM", "SN", "SO", "SR", "SS", "ST", "SV", "SX", "SY", "SZ",
+  "TC", "TD", "TF", "TG", "TH", "TJ", "TK", "TL", "TM", "TN", "TO", "TR", "TT", "TV", "TW", "TZ",
+  "UA", "UG", "UM", "US", "UY", "UZ",
+  "VA", "VC", "VE", "VG", "VI", "VN", "VU",
+  "WF", "WS",
+  "YE", "YT",
+  "ZA", "ZM", "ZW"
+];
+
+let paisActualCodigo = "";
+let paisActualNombre = "";
+
 const enlacesConfig = {
   amazonLibro: {
     bloqueado: true
   }
 };
 
-/* --- NAVEGACIÓN Y REINICIO DE VISTAS --- */
+/* NAVEGACIÓN Y REINICIO DE VISTAS */
+function mostrarPasoIdentidadQuiz() {
+  if (quizIntroStep) {
+    quizIntroStep.classList.remove("hidden");
+  }
+  if (quizQuestionsStep) {
+    quizQuestionsStep.classList.add("hidden");
+  }
+  if (quizIdentityError) {
+    quizIdentityError.textContent = "";
+    quizIdentityError.classList.add("hidden");
+  }
+  cerrarMenuPaises();
+}
+
 function reiniciarEstadoVistas() {
   indicePreguntaActual = 0;
   for (let i = 0; i < respuestasUsuario.length; i++) {
@@ -48,6 +110,10 @@ function reiniciarEstadoVistas() {
   if (quizProgressFillEl) {
     quizProgressFillEl.style.width = "0%";
   }
+  if (quizNameInput) {
+    quizNameInput.value = "";
+  }
+  mostrarPasoIdentidadQuiz();
   renderizarPreguntaQuiz();
 
   if (detailPanel) {
@@ -85,6 +151,10 @@ function activarPestana(tabId) {
     link.classList.toggle("active", link.dataset.tab === tabId);
   });
 
+  if (tabId === "quiz") {
+    detectarBanderaUsuario();
+  }
+
   if (tabId === "academias") {
     if (!world) {
       iniciarGloboArcano();
@@ -109,7 +179,7 @@ quickTabButtons.forEach((btn) => {
   });
 });
 
-/* --- GLOBO ARCANO --- */
+/* MAPA MUNDI */
 function crearTexturaPergaminoYMar() {
   const canvas = document.createElement("canvas");
   canvas.width = 2048;
@@ -299,7 +369,203 @@ if (amazonBookLink) {
   });
 }
 
-/* --- BANDERA Y GEOLOCALIZACIÓN --- */
+/* BANDERA, SELECTOR DE PAÍSES Y GEOLOCALIZACIÓN */
+function obtenerNombrePaisEs(codigoIso2) {
+  const upper = codigoIso2.toUpperCase();
+  try {
+    const displayNames = new Intl.DisplayNames(["es"], { type: "region" });
+    return displayNames.of(upper) || upper;
+  } catch (_) {
+    return upper;
+  }
+}
+
+function cerrarMenuPaises() {
+  if (!quizCountryMenu || !quizCountryBtn) return;
+  quizCountryMenu.classList.add("hidden");
+  quizCountryBtn.setAttribute("aria-expanded", "false");
+}
+
+function alternarMenuPaises() {
+  if (!quizCountryMenu || !quizCountryBtn) return;
+  const seVaAAbrir = quizCountryMenu.classList.contains("hidden");
+  quizCountryMenu.classList.toggle("hidden", !seVaAAbrir);
+  quizCountryBtn.setAttribute("aria-expanded", String(seVaAAbrir));
+}
+
+function seleccionarPaisEnSelector(codigo) {
+  paisActualCodigo = codigo || "";
+  paisActualNombre = codigo ? obtenerNombrePaisEs(codigo) : "";
+
+  if (quizCountrySelect && quizCountrySelect.value !== paisActualCodigo) {
+    quizCountrySelect.value = paisActualCodigo;
+  }
+
+  if (quizCountryMenu) {
+    quizCountryMenu.querySelectorAll(".quiz-country-option").forEach((opt) => {
+      const activa = opt.dataset.code === paisActualCodigo;
+      opt.classList.toggle("is-selected", activa);
+      opt.setAttribute("aria-selected", String(activa));
+    });
+  }
+
+  sincronizarBanderaSelector();
+  if (quizIdentityError && !quizIdentityError.classList.contains("hidden")) {
+    quizIdentityError.textContent = "";
+    quizIdentityError.classList.add("hidden");
+  }
+}
+
+function poblarSelectorPaises() {
+  if (!quizCountrySelect || !quizCountryMenu) return;
+
+  const paises = CODIGOS_PAISES_ISO2.map((code) => ({
+    code,
+    name: obtenerNombrePaisEs(code)
+  })).sort((a, b) => a.name.localeCompare(b.name, "es"));
+
+  const selectFragment = document.createDocumentFragment();
+  const menuFragment = document.createDocumentFragment();
+
+  for (let i = 0; i < paises.length; i++) {
+    const { code, name } = paises[i];
+    const iso = code.toLowerCase();
+
+    const option = document.createElement("option");
+    option.value = code;
+    option.textContent = name;
+    selectFragment.appendChild(option);
+
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "quiz-country-option";
+    item.dataset.code = code;
+    item.setAttribute("role", "option");
+    item.setAttribute("aria-selected", "false");
+
+    const img = document.createElement("img");
+    img.src = `https://flagcdn.com/w40/${iso}.png`;
+    img.alt = "";
+    img.width = 20;
+    img.height = 15;
+    img.loading = "lazy";
+    img.className = "quiz-country-flag";
+
+    const label = document.createElement("span");
+    label.textContent = `- ${name}`;
+
+    item.appendChild(img);
+    item.appendChild(label);
+
+    item.addEventListener("click", () => {
+      seleccionarPaisEnSelector(code);
+      cerrarMenuPaises();
+    });
+
+    menuFragment.appendChild(item);
+  }
+
+  quizCountrySelect.appendChild(selectFragment);
+  quizCountryMenu.appendChild(menuFragment);
+}
+
+function sincronizarBanderaSelector() {
+  const iso = paisActualCodigo ? paisActualCodigo.toLowerCase() : "";
+
+  if (quizCountryBtnText) {
+    quizCountryBtnText.textContent = paisActualNombre
+      ? `- ${paisActualNombre}`
+      : "Selecciona un país...";
+  }
+
+  if (quizSelectedFlagImg) {
+    if (iso) {
+      quizSelectedFlagImg.src = `https://flagcdn.com/w40/${iso}.png`;
+      quizSelectedFlagImg.alt = `Bandera de ${paisActualNombre}`;
+      quizSelectedFlagImg.classList.remove("hidden");
+    } else {
+      quizSelectedFlagImg.removeAttribute("src");
+      quizSelectedFlagImg.alt = "";
+      quizSelectedFlagImg.classList.add("hidden");
+    }
+  }
+}
+
+function actualizarCabeceraJugadorQuiz() {
+  const nombreIntroducido = quizNameInput ? quizNameInput.value.trim() : "";
+
+  if (quizPlayerNameEl) {
+    quizPlayerNameEl.textContent = nombreIntroducido;
+  }
+
+  if (quizPlayerCountryEl) {
+    quizPlayerCountryEl.textContent = paisActualNombre;
+  }
+
+  const iso = paisActualCodigo ? paisActualCodigo.toLowerCase() : "";
+  if (quizPlayerFlagImgEl) {
+    if (iso) {
+      quizPlayerFlagImgEl.src = `https://flagcdn.com/w40/${iso}.png`;
+      quizPlayerFlagImgEl.alt = `Bandera de ${paisActualNombre}`;
+      quizPlayerFlagImgEl.classList.remove("hidden");
+    } else {
+      quizPlayerFlagImgEl.removeAttribute("src");
+      quizPlayerFlagImgEl.alt = "";
+      quizPlayerFlagImgEl.classList.add("hidden");
+    }
+  }
+}
+
+function iniciarCuestionarioTrasIdentidad() {
+  const nombreIntroducido = quizNameInput ? quizNameInput.value.trim() : "";
+  const codigoPais = quizCountrySelect ? quizCountrySelect.value : "";
+
+  if (!nombreIntroducido && !codigoPais) {
+    if (quizIdentityError) {
+      quizIdentityError.textContent = "Introduce tu nombre y selecciona un país para continuar.";
+      quizIdentityError.classList.remove("hidden");
+    }
+    return;
+  }
+
+  if (!nombreIntroducido) {
+    if (quizIdentityError) {
+      quizIdentityError.textContent = "Introduce tu nombre para continuar.";
+      quizIdentityError.classList.remove("hidden");
+    }
+    if (quizNameInput) quizNameInput.focus();
+    return;
+  }
+
+  if (!codigoPais) {
+    if (quizIdentityError) {
+      quizIdentityError.textContent = "Selecciona un país para continuar.";
+      quizIdentityError.classList.remove("hidden");
+    }
+    if (quizCountryBtn) quizCountryBtn.focus();
+    return;
+  }
+
+  paisActualCodigo = codigoPais;
+  paisActualNombre = obtenerNombrePaisEs(codigoPais);
+
+  if (quizIdentityError) {
+    quizIdentityError.textContent = "";
+    quizIdentityError.classList.add("hidden");
+  }
+
+  actualizarCabeceraJugadorQuiz();
+  indicePreguntaActual = 0;
+  renderizarPreguntaQuiz();
+
+  if (quizIntroStep) {
+    quizIntroStep.classList.add("hidden");
+  }
+  if (quizQuestionsStep) {
+    quizQuestionsStep.classList.remove("hidden");
+  }
+}
+
 function obtenerPaisNavegador() {
   const locale = navigator.languages?.[0] || navigator.language || "";
   try {
@@ -343,21 +609,21 @@ async function centrarGloboDesdeBandera() {
 }
 
 function pintarBandera(codigoPais) {
-  if (!flagWrapper || !flagImg || !codigoPais) return;
-  const iso = codigoPais.toLowerCase();
+  if (!codigoPais) return;
+  const upper = codigoPais.toUpperCase();
+  const iso = upper.toLowerCase();
+  const nombrePais = obtenerNombrePaisEs(upper);
 
-  let nombrePais = codigoPais.toUpperCase();
-  try {
-    const displayNames = new Intl.DisplayNames(["es"], { type: "region" });
-    nombrePais = displayNames.of(codigoPais.toUpperCase()) || nombrePais;
-  } catch (_) {}
+  if (flagWrapper && flagImg) {
+    flagImg.src = `https://flagcdn.com/w40/${iso}.png`;
+    flagImg.alt = `Bandera de ${nombrePais}`;
+    flagWrapper.title = nombrePais;
+    flagWrapper.setAttribute("aria-label", `Visitante desde ${nombrePais}`);
+    flagWrapper.classList.remove("hidden");
+  }
 
-  flagImg.src = `https://flagcdn.com/w40/${iso}.png`;
-  flagImg.alt = `Bandera de ${nombrePais}`;
-  flagWrapper.title = nombrePais;
-  flagWrapper.setAttribute("aria-label", `Visitante desde ${nombrePais}`);
-  flagWrapper.classList.remove("hidden");
-
+  seleccionarPaisEnSelector(upper);
+  actualizarCabeceraJugadorQuiz();
   centrarGloboDesdeBandera();
 }
 
@@ -385,7 +651,40 @@ async function detectarBanderaUsuario() {
   } catch (_) {}
 }
 
-/* --- QUIZ ARCANO --- */
+if (quizIdentityForm) {
+  quizIdentityForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    iniciarCuestionarioTrasIdentidad();
+  });
+}
+
+if (quizStartBtn) {
+  quizStartBtn.addEventListener("click", iniciarCuestionarioTrasIdentidad);
+}
+
+if (quizNameInput) {
+  quizNameInput.addEventListener("input", () => {
+    if (quizIdentityError && !quizIdentityError.classList.contains("hidden")) {
+      quizIdentityError.textContent = "";
+      quizIdentityError.classList.add("hidden");
+    }
+  });
+}
+
+if (quizCountryBtn) {
+  quizCountryBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    alternarMenuPaises();
+  });
+}
+
+document.addEventListener("click", (e) => {
+  if (quizCountryPicker && !quizCountryPicker.contains(e.target)) {
+    cerrarMenuPaises();
+  }
+});
+
+/* QUIZ */
 function obtenerLetraOpcion(idx) {
   if (letrasOpcion[idx]) return letrasOpcion[idx];
   return String.fromCharCode(65 + idx);
@@ -458,7 +757,8 @@ function renderizarPreguntaQuiz() {
   }
 
   if (quizNextBtn) {
-    quizNextBtn.disabled = indicePreguntaActual === total - 1;
+    const tieneRespuesta = respuestasUsuario[indicePreguntaActual] !== null;
+    quizNextBtn.disabled = indicePreguntaActual === total - 1 || !tieneRespuesta;
     quizNextBtn.textContent =
       indicePreguntaActual === total - 1 ? "Última pregunta" : "Siguiente";
   }
@@ -482,6 +782,7 @@ if (quizNextBtn) {
   });
 }
 
-/* --- INICIALIZACIÓN --- */
+/* INICIALIZACIÓN */
+poblarSelectorPaises();
 detectarBanderaUsuario();
 renderizarPreguntaQuiz();
