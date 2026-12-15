@@ -865,6 +865,14 @@ p {
   color: #fff8e7;
 }
 
+.quiz-actions--result {
+  justify-content: center;
+}
+
+.quiz-actions--result .quiz-btn {
+  margin: 0 auto;
+}
+
 /* 9. Enlaces de Redes Sociales y Libro + Tooltip */
 .social-links {
   display: flex;

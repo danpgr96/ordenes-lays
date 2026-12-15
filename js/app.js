@@ -817,6 +817,9 @@ function mostrarResultadoQuiz() {
   const progressWrap = quizCounterEl?.closest(".quiz-progress-wrap");
   if (progressWrap) progressWrap.classList.add("hidden");
 
+  const actionsEl = quizNextBtn?.closest(".quiz-actions");
+  if (actionsEl) actionsEl.classList.add("quiz-actions--result");
+
   if (quizPrevBtn) quizPrevBtn.classList.add("hidden");
   if (quizNextBtn) {
     quizNextBtn.textContent = "Repetir prueba";
@@ -834,6 +837,9 @@ function ocultarResultadoQuiz() {
 
   const progressWrap = quizCounterEl?.closest(".quiz-progress-wrap");
   if (progressWrap) progressWrap.classList.remove("hidden");
+
+  const actionsEl = quizNextBtn?.closest(".quiz-actions");
+  if (actionsEl) actionsEl.classList.remove("quiz-actions--result");
 
   if (quizPrevBtn) quizPrevBtn.classList.remove("hidden");
   if (quizNextBtn) {
@@ -875,8 +881,14 @@ function renderizarPreguntaQuiz() {
   quizQuestionEl.textContent = actual.pregunta;
   quizOptionsEl.innerHTML = "";
 
+  const esDeLasUltimasCuatro =
+    Boolean(actual.reverberacion) || indicePreguntaActual >= total - 4;
+
   opcionesActuales.forEach((opObj, idx) => {
-    const textoOpcion = typeof opObj === "string" ? opObj : opObj.texto;
+    const textoBruto = typeof opObj === "string" ? opObj : opObj.texto;
+    const textoOpcion = esDeLasUltimasCuatro
+      ? textoBruto.replace(/^[^–—-]+(?:\s*[–—-]\s*)/, "")
+      : textoBruto;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "quiz-option";
