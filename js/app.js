@@ -690,6 +690,157 @@ function obtenerLetraOpcion(idx) {
   return String.fromCharCode(65 + idx);
 }
 
+function obtenerOpcionesDePregunta(preguntaObj, preguntaIdx) {
+  if (preguntaObj.reverberacion && preguntaObj.porOrden) {
+    const ordenActual = obtenerOrdenPredominanteHasta(preguntaIdx - 1);
+    return preguntaObj.porOrden[ordenActual] || preguntaObj.porOrden.ELYN;
+  }
+  return preguntaObj.opciones || [];
+}
+
+function obtenerOrdenPredominanteHasta(limiteIdx) {
+  const acumulados = {};
+  for (const div of Object.keys(DIVINIDADES_INFO)) {
+    acumulados[div] = 0;
+  }
+
+  for (let i = 0; i <= limiteIdx && i < preguntasQuiz.length; i++) {
+    const resp = respuestasUsuario[i];
+    if (resp === null || resp === undefined) continue;
+    const item = preguntasQuiz[i];
+
+    if (!item.reverberacion) {
+      const pesos = item.opciones?.[resp]?.pesos;
+      if (pesos) {
+        for (const [div, pts] of Object.entries(pesos)) {
+          acumulados[div] = (acumulados[div] || 0) + pts;
+        }
+      }
+    }
+  }
+
+  let mejorDiv = Object.keys(DIVINIDADES_INFO)[0];
+  let maxPts = -1;
+  for (const [div, pts] of Object.entries(acumulados)) {
+    if (pts > maxPts) {
+      maxPts = pts;
+      mejorDiv = div;
+    }
+  }
+
+  return (DIVINIDADES_INFO[mejorDiv]?.orden || "Elyn").toUpperCase();
+}
+
+function calcularResultadoQuiz() {
+  const puntajes = {};
+  for (const div of Object.keys(DIVINIDADES_INFO)) {
+    puntajes[div] = 0;
+  }
+
+  for (let i = 0; i < preguntasQuiz.length; i++) {
+    const resp = respuestasUsuario[i];
+    if (resp === null || resp === undefined) continue;
+    const item = preguntasQuiz[i];
+
+    if (!item.reverberacion) {
+      const pesos = item.opciones?.[resp]?.pesos;
+      if (pesos) {
+        for (const [div, pts] of Object.entries(pesos)) {
+          puntajes[div] = (puntajes[div] || 0) + pts;
+        }
+      }
+    } else {
+      const orden = obtenerOrdenPredominanteHasta(i - 1);
+      const divinidad = item.porOrden?.[orden]?.[resp]?.divinidad;
+      if (divinidad) {
+        puntajes[divinidad] = (puntajes[divinidad] || 0) + 1;
+      }
+    }
+  }
+
+  let vinculoGanador = Object.keys(DIVINIDADES_INFO)[0];
+  let maxPuntos = -1;
+
+  for (const [div, pts] of Object.entries(puntajes)) {
+    if (pts > maxPuntos) {
+      maxPuntos = pts;
+      vinculoGanador = div;
+    }
+  }
+
+  const infoDiv = DIVINIDADES_INFO[vinculoGanador];
+  const academiaAsignada = obtenerAcademiaPorPais(paisActualCodigo);
+
+  return {
+    nombre: quizNameInput ? quizNameInput.value.trim() : "",
+    pais: paisActualNombre || "",
+    academia: academiaAsignada,
+    vinculoDivino: vinculoGanador,
+    resonancia: infoDiv.resonancia,
+    orden: infoDiv.orden
+  };
+}
+
+function mostrarResultadoQuiz() {
+  if (!quizQuestionsStep) return;
+
+  const res = calcularResultadoQuiz();
+  let resultadoEl = document.getElementById("quizResultCard");
+
+  if (!resultadoEl) {
+    resultadoEl = document.createElement("div");
+    resultadoEl.id = "quizResultCard";
+    resultadoEl.className = "quiz-result-card";
+    if (quizQuestionEl && quizQuestionEl.parentElement) {
+      quizQuestionEl.parentElement.insertBefore(resultadoEl, quizQuestionEl);
+    } else {
+      quizQuestionsStep.appendChild(resultadoEl);
+    }
+  }
+
+  const ciudadTxt = res.academia.city ? ` (${res.academia.city})` : "";
+
+  resultadoEl.innerHTML = `
+    <span class="arcane-tag">✦ VEREDICTO DE LA PRUEBA ✦</span>
+    <h3 class="quiz-result-title">${res.nombre || "Iniciado"}</h3>
+    <p class="quiz-result-item"><strong>Academia:</strong> ${res.academia.name}${ciudadTxt}</p>
+    <p class="quiz-result-item"><strong>Vínculo divino:</strong> ${res.vinculoDivino}</p>
+    <p class="quiz-result-item"><strong>Resonancia:</strong> ${res.resonancia}</p>
+    <p class="quiz-result-item"><strong>Orden:</strong> ${res.orden}</p>
+  `;
+
+  resultadoEl.classList.remove("hidden");
+
+  if (quizQuestionEl) quizQuestionEl.classList.add("hidden");
+  if (quizOptionsEl) quizOptionsEl.classList.add("hidden");
+
+  const progressWrap = quizCounterEl?.closest(".quiz-progress-wrap");
+  if (progressWrap) progressWrap.classList.add("hidden");
+
+  if (quizPrevBtn) quizPrevBtn.classList.add("hidden");
+  if (quizNextBtn) {
+    quizNextBtn.textContent = "Repetir prueba";
+    quizNextBtn.disabled = false;
+    quizNextBtn.dataset.mode = "restart";
+  }
+}
+
+function ocultarResultadoQuiz() {
+  const resultadoEl = document.getElementById("quizResultCard");
+  if (resultadoEl) resultadoEl.classList.add("hidden");
+
+  if (quizQuestionEl) quizQuestionEl.classList.remove("hidden");
+  if (quizOptionsEl) quizOptionsEl.classList.remove("hidden");
+
+  const progressWrap = quizCounterEl?.closest(".quiz-progress-wrap");
+  if (progressWrap) progressWrap.classList.remove("hidden");
+
+  if (quizPrevBtn) quizPrevBtn.classList.remove("hidden");
+  if (quizNextBtn) {
+    delete quizNextBtn.dataset.mode;
+  }
+}
+
 function actualizarProgresoQuiz() {
   const total = preguntasQuiz.length;
   const respondidas = respuestasUsuario.filter((r) => r !== null).length;
@@ -699,17 +850,19 @@ function actualizarProgresoQuiz() {
   }
 
   if (quizProgressFillEl) {
-    const porcentaje = total > 0 ? ((indicePreguntaActual + 1) / total) * 100 : 0;
+    const porcentaje = total > 0 ? (respondidas / total) * 100 : 0;
     quizProgressFillEl.style.width = `${porcentaje}%`;
   }
 }
 
 function renderizarPreguntaQuiz() {
   if (!quizQuestionEl || !quizOptionsEl || !quizCounterEl) return;
+  ocultarResultadoQuiz();
 
   const total = preguntasQuiz.length;
   const actual = preguntasQuiz[indicePreguntaActual];
-  const maxOpciones = actual.opciones.length;
+  const opcionesActuales = obtenerOpcionesDePregunta(actual, indicePreguntaActual);
+  const maxOpciones = opcionesActuales.length;
 
   if (
     respuestasUsuario[indicePreguntaActual] !== null &&
@@ -722,7 +875,8 @@ function renderizarPreguntaQuiz() {
   quizQuestionEl.textContent = actual.pregunta;
   quizOptionsEl.innerHTML = "";
 
-  actual.opciones.forEach((textoOpcion, idx) => {
+  opcionesActuales.forEach((opObj, idx) => {
+    const textoOpcion = typeof opObj === "string" ? opObj : opObj.texto;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "quiz-option";
@@ -758,9 +912,16 @@ function renderizarPreguntaQuiz() {
 
   if (quizNextBtn) {
     const tieneRespuesta = respuestasUsuario[indicePreguntaActual] !== null;
-    quizNextBtn.disabled = indicePreguntaActual === total - 1 || !tieneRespuesta;
-    quizNextBtn.textContent =
-      indicePreguntaActual === total - 1 ? "Última pregunta" : "Siguiente";
+    const esUltima = indicePreguntaActual === total - 1;
+    const todasRespondidas = respuestasUsuario.every((r) => r !== null);
+
+    if (esUltima) {
+      quizNextBtn.disabled = !todasRespondidas;
+      quizNextBtn.textContent = "Ver resultado";
+    } else {
+      quizNextBtn.disabled = !tieneRespuesta;
+      quizNextBtn.textContent = "Siguiente";
+    }
   }
 }
 
@@ -775,9 +936,18 @@ if (quizPrevBtn) {
 
 if (quizNextBtn) {
   quizNextBtn.addEventListener("click", () => {
+    if (quizNextBtn.dataset.mode === "restart") {
+      reiniciarEstadoVistas();
+      return;
+    }
+
     if (indicePreguntaActual < preguntasQuiz.length - 1) {
-      indicePreguntaActual++;
-      renderizarPreguntaQuiz();
+      if (respuestasUsuario[indicePreguntaActual] !== null) {
+        indicePreguntaActual++;
+        renderizarPreguntaQuiz();
+      }
+    } else if (respuestasUsuario.every((r) => r !== null)) {
+      mostrarResultadoQuiz();
     }
   });
 }

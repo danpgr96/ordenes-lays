@@ -29,45 +29,45 @@
   <main>
     <!-- PESTAÑA 1: INICIO -->
     <section id="inicio" class="tab-screen active">
-          <div class="screen-content center">
-            <button type="button" class="btn-arcane btn-arcane--hero" data-go-tab="quiz">
-              Comenzar el Quiz
-            </button>
+      <div class="screen-content center">
+        <button type="button" class="btn-arcane btn-arcane--hero" data-go-tab="quiz">
+          Comenzar el Quiz
+        </button>
 
-            <article class="news-card" aria-label="Novedades y últimas noticias">
-              <div class="news-card__header">
-                <span class="news-card__tag">✦ ÚLTIMAS NOVEDADES ✦</span>
-                <h2 class="news-card__title">Crónicas y noticias</h2>
-              </div>
+        <article class="news-card" aria-label="Novedades y últimas noticias">
+          <div class="news-card__header">
+            <span class="news-card__tag">✦ ÚLTIMAS NOVEDADES ✦</span>
+            <h2 class="news-card__title">Crónicas y noticias</h2>
+          </div>
 
-              <div class="news-grid">
-                <article class="mini-news-card">
-                  <span class="mini-news-card__date">Diciembre 2026</span>
-                  <h3 class="mini-news-card__title">Quiz de afinidad arcana</h3>
-                  <p class="mini-news-card__text">
-                    Ya puedes acceder al quiz desde el menú o el botón principal para descubrir tu rama.
-                  </p>
-                </article>
+          <div class="news-grid">
+            <article class="mini-news-card">
+              <span class="mini-news-card__date">Diciembre 2026</span>
+              <h3 class="mini-news-card__title">Quiz de afinidad arcana</h3>
+              <p class="mini-news-card__text">
+                Ya puedes acceder al quiz desde el menú o el botón principal para descubrir tu rama.
+              </p>
+            </article>
 
-                <article class="mini-news-card">
-                  <span class="mini-news-card__date">Próximamente</span>
-                  <h3 class="mini-news-card__title">Edición en Amazon</h3>
-                  <p class="mini-news-card__text">
-                    El enlace de compra aparecerá habilitado en cuanto se abra la publicación oficial.
-                  </p>
-                </article>
+            <article class="mini-news-card">
+              <span class="mini-news-card__date">Próximamente</span>
+              <h3 class="mini-news-card__title">Edición en Amazon</h3>
+              <p class="mini-news-card__text">
+                El enlace de compra aparecerá habilitado en cuanto se abra la publicación oficial.
+              </p>
+            </article>
 
-                <article class="mini-news-card">
-                  <span class="mini-news-card__date">Cartografía</span>
-                  <h3 class="mini-news-card__title">Nuevos enclaves en el globo</h3>
-                  <p class="mini-news-card__text">
-                    Explora las academias marcadas sobre el pergamino y el océano en la pestaña Academias.
-                  </p>
-                </article>
-              </div>
+            <article class="mini-news-card">
+              <span class="mini-news-card__date">Cartografía</span>
+              <h3 class="mini-news-card__title">Nuevos enclaves en el globo</h3>
+              <p class="mini-news-card__text">
+                Explora las academias marcadas sobre el pergamino y el océano en la pestaña Academias.
+              </p>
             </article>
           </div>
-        </section>
+        </article>
+      </div>
+    </section>
 
     <!-- PESTAÑA 2: SOBRE MÍ -->
     <section id="sobre-mi" class="tab-screen">
@@ -85,14 +85,11 @@
         <span id="hudCoords">LAT 00.00° | LNG 00.00°</span>
       </div>
 
-      <!-- Lienzo del globo ocupando el 100% de la pantalla -->
       <div id="globeViz" aria-label="Globo mágico de academias"></div>
 
-      <!-- Viñeta y filigrana sutil de astrolabio -->
       <div class="arcane-vignette" aria-hidden="true"></div>
       <div class="astrolabe-ring" aria-hidden="true"></div>
 
-      <!-- Panel HUD mágico para la academia seleccionada -->
       <aside id="academyDetail" class="academy-hud hidden" aria-live="polite">
         <button id="closeAcademyBtn" type="button" aria-label="Cerrar pergamino">✕</button>
         <span id="academyBadge" class="academy-badge">✦ ORDEN ARCANO</span>
@@ -103,7 +100,7 @@
     </section>
 
     <!-- PESTAÑA 4: QUIZ -->
-    <section id="quiz" class="tab-screen">
+    <section id="quiz" class="tab-screen quiz-screen">
       <div class="screen-content center">
         <span class="arcane-tag">✦ PRUEBA DE INICIACIÓN ✦</span>
         <h2>Quiz</h2>
@@ -190,8 +187,8 @@
 
           <div class="quiz-progress-wrap">
             <div class="quiz-meta">
-              <span id="quizCounter" class="quiz-counter">Pregunta 1 de 3</span>
-              <span id="quizAnsweredCount" class="quiz-answered">0/3 respondidas</span>
+              <span id="quizCounter" class="quiz-counter">Pregunta 1 de 30</span>
+              <span id="quizAnsweredCount" class="quiz-answered">0/30 respondidas</span>
             </div>
             <div class="quiz-progress-bar" aria-hidden="true">
               <div id="quizProgressFill" class="quiz-progress-fill"></div>
