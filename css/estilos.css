@@ -873,39 +873,71 @@ p {
   margin: 0 auto;
 }
 
-/* 9. Enlaces de Redes Sociales y Libro + Tooltip */
+/* 9. Enlaces de Redes Sociales, Discord y Libro + Tooltip */
+.social-hub {
+  width: min(680px, 100%);
+  margin: 1.35rem auto 0;
+  padding: 1.5rem 1.6rem;
+  background: rgba(18, 13, 9, 0.84);
+  border: 1px solid var(--borde-dorado);
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(212, 175, 95, 0.05);
+}
+
+.social-cta {
+  font-size: clamp(1.06rem, 1.45vw, 1.24rem);
+  line-height: 1.55;
+  color: var(--texto-principal);
+  max-width: 58ch;
+  margin: 0 auto;
+}
+
+.social-cta strong {
+  color: var(--oro);
+  font-weight: 600;
+}
+
 .social-links {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1rem;
+  margin-top: 1.5rem;
 }
 
 .social-link {
   position: relative;
+  width: 100%;
+  min-height: 48px;
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.8rem 1.45rem;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.8rem 1.25rem;
   font-family: var(--fuente-titulo);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--texto-principal);
-  background: rgba(18, 13, 9, 0.72);
+  background: rgba(12, 9, 7, 0.82);
   border: 1px solid var(--borde-dorado);
   border-radius: 999px;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease, background-color 0.25s ease;
 }
 
 .social-link:hover {
   transform: translateY(-2px);
   color: var(--oro);
   border-color: var(--oro);
+  background: rgba(212, 175, 95, 0.1);
   box-shadow: 0 0 22px rgba(212, 175, 95, 0.28);
+}
+
+.social-link--discord {
+  border-color: rgba(212, 175, 95, 0.62);
+  background: linear-gradient(135deg, rgba(212, 175, 95, 0.18), rgba(167, 139, 250, 0.12));
+  color: #fff8e7;
 }
 
 .link-tooltip {
@@ -1037,5 +1069,22 @@ p {
   .arcane-hud-bottom {
     bottom: 2.1rem;
     font-size: 0.65rem;
+  }
+
+  .social-hub {
+    padding: 1.1rem 0.95rem;
+    border-radius: 10px;
+  }
+
+  .social-links {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+    margin-top: 1.15rem;
+  }
+
+  .social-link {
+    min-height: 46px;
+    font-size: 0.75rem;
+    padding: 0.72rem 1rem;
   }
 }

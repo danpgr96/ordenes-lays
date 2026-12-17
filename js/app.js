@@ -11,6 +11,7 @@ const badgeEl = document.getElementById("academyBadge");
 const nameEl = document.getElementById("academyName");
 const cityEl = document.getElementById("academyCity");
 const descEl = document.getElementById("academyDesc");
+const discordInviteLink = document.getElementById("discordInviteLink");
 
 const amazonBookLink = document.getElementById("amazonBookLink");
 const flagWrapper = document.getElementById("userCountryFlag");
@@ -84,6 +85,9 @@ let paisActualNombre = "";
 const enlacesConfig = {
   amazonLibro: {
     bloqueado: true
+  },
+  discord: {
+    bloqueado: false
   }
 };
 
@@ -133,6 +137,10 @@ function reiniciarEstadoVistas() {
 
   if (amazonBookLink) {
     amazonBookLink.classList.remove("show-tooltip");
+  }
+
+  if (discordInviteLink) {
+    discordInviteLink.classList.remove("show-tooltip");
   }
 
   tabScreens.forEach((screen) => {
@@ -365,6 +373,21 @@ if (amazonBookLink) {
   document.addEventListener("click", (e) => {
     if (!amazonBookLink.contains(e.target)) {
       amazonBookLink.classList.remove("show-tooltip");
+    }
+  });
+}
+
+if (discordInviteLink) {
+  discordInviteLink.addEventListener("click", (e) => {
+    if (enlacesConfig.discord.bloqueado) {
+      e.preventDefault();
+      mostrarTooltipEnlace(discordInviteLink);
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!discordInviteLink.contains(e.target)) {
+      discordInviteLink.classList.remove("show-tooltip");
     }
   });
 }
