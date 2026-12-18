@@ -11,6 +11,7 @@ const badgeEl = document.getElementById("academyBadge");
 const nameEl = document.getElementById("academyName");
 const cityEl = document.getElementById("academyCity");
 const descEl = document.getElementById("academyDesc");
+const discordInviteLink = document.getElementById("discordInviteLink");
 
 const amazonBookLink = document.getElementById("amazonBookLink");
 const flagWrapper = document.getElementById("userCountryFlag");
@@ -84,6 +85,9 @@ let paisActualNombre = "";
 const enlacesConfig = {
   amazonLibro: {
     bloqueado: true
+  },
+  discord: {
+    bloqueado: false
   }
 };
 
@@ -133,6 +137,10 @@ function reiniciarEstadoVistas() {
 
   if (amazonBookLink) {
     amazonBookLink.classList.remove("show-tooltip");
+  }
+
+  if (discordInviteLink) {
+    discordInviteLink.classList.remove("show-tooltip");
   }
 
   tabScreens.forEach((screen) => {
@@ -365,6 +373,21 @@ if (amazonBookLink) {
   document.addEventListener("click", (e) => {
     if (!amazonBookLink.contains(e.target)) {
       amazonBookLink.classList.remove("show-tooltip");
+    }
+  });
+}
+
+if (discordInviteLink) {
+  discordInviteLink.addEventListener("click", (e) => {
+    if (enlacesConfig.discord.bloqueado) {
+      e.preventDefault();
+      mostrarTooltipEnlace(discordInviteLink);
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!discordInviteLink.contains(e.target)) {
+      discordInviteLink.classList.remove("show-tooltip");
     }
   });
 }
@@ -817,6 +840,9 @@ function mostrarResultadoQuiz() {
   const progressWrap = quizCounterEl?.closest(".quiz-progress-wrap");
   if (progressWrap) progressWrap.classList.add("hidden");
 
+  const actionsEl = quizNextBtn?.closest(".quiz-actions");
+  if (actionsEl) actionsEl.classList.add("quiz-actions--result");
+
   if (quizPrevBtn) quizPrevBtn.classList.add("hidden");
   if (quizNextBtn) {
     quizNextBtn.textContent = "Repetir prueba";
@@ -834,6 +860,9 @@ function ocultarResultadoQuiz() {
 
   const progressWrap = quizCounterEl?.closest(".quiz-progress-wrap");
   if (progressWrap) progressWrap.classList.remove("hidden");
+
+  const actionsEl = quizNextBtn?.closest(".quiz-actions");
+  if (actionsEl) actionsEl.classList.remove("quiz-actions--result");
 
   if (quizPrevBtn) quizPrevBtn.classList.remove("hidden");
   if (quizNextBtn) {
@@ -875,8 +904,14 @@ function renderizarPreguntaQuiz() {
   quizQuestionEl.textContent = actual.pregunta;
   quizOptionsEl.innerHTML = "";
 
+  const esDeLasUltimasCuatro =
+    Boolean(actual.reverberacion) || indicePreguntaActual >= total - 4;
+
   opcionesActuales.forEach((opObj, idx) => {
-    const textoOpcion = typeof opObj === "string" ? opObj : opObj.texto;
+    const textoBruto = typeof opObj === "string" ? opObj : opObj.texto;
+    const textoOpcion = esDeLasUltimasCuatro
+      ? textoBruto.replace(/^[^–—-]+(?:\s*[–—-]\s*)/, "")
+      : textoBruto;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "quiz-option";
