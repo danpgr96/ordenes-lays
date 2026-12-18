@@ -51,6 +51,29 @@ let tooltipTimeout = null;
 const letrasOpcion = ["A", "B", "C", "D", "E"];
 let indicePreguntaActual = 0;
 const respuestasUsuario = Array(preguntasQuiz.length).fill(null);
+let ordenOpcionesPorPregunta = [];
+
+function barajarIndices(longitud) {
+  const indices = Array.from({ length: longitud }, (_, i) => i);
+  for (let i = indices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+  }
+  return indices;
+}
+
+function prepararOrdenQuiz() {
+  ordenOpcionesPorPregunta = preguntasQuiz.map((pregunta) => {
+    if (pregunta.reverberacion && pregunta.porOrden) {
+      const mapa = {};
+      for (const [orden, lista] of Object.entries(pregunta.porOrden)) {
+        mapa[orden] = barajarIndices(lista.length);
+      }
+      return mapa;
+    }
+    return barajarIndices((pregunta.opciones || []).length);
+  });
+}
 
 const CODIGOS_PAISES_ISO2 = [
   "AD", "AE", "AF", "AG", "AI", "AL", "AM", "AO", "AQ", "AR", "AS", "AT", "AU", "AW", "AX", "AZ",
@@ -112,6 +135,7 @@ function reiniciarEstadoVistas() {
   for (let i = 0; i < respuestasUsuario.length; i++) {
     respuestasUsuario[i] = null;
   }
+  prepararOrdenQuiz();
   if (quizProgressFillEl) {
     quizProgressFillEl.style.width = "0%";
   }
@@ -161,6 +185,8 @@ function activarPestana(tabId) {
   });
 
   if (tabId === "quiz") {
+    prepararOrdenQuiz();
+    renderizarPreguntaQuiz();
     detectarBanderaUsuario();
   }
 
@@ -586,6 +612,10 @@ function iniciarCuestionarioTrasIdentidad() {
   }
 
   actualizarCabeceraJugadorQuiz();
+  for (let i = 0; i < respuestasUsuario.length; i++) {
+    respuestasUsuario[i] = null;
+  }
+  prepararOrdenQuiz();
   indicePreguntaActual = 0;
   renderizarPreguntaQuiz();
 
@@ -724,9 +754,31 @@ function obtenerLetraOpcion(idx) {
 function obtenerOpcionesDePregunta(preguntaObj, preguntaIdx) {
   if (preguntaObj.reverberacion && preguntaObj.porOrden) {
     const ordenActual = obtenerOrdenPredominanteHasta(preguntaIdx - 1);
-    return preguntaObj.porOrden[ordenActual] || preguntaObj.porOrden.ELYN;
+    const base = preguntaObj.porOrden[ordenActual] || preguntaObj.porOrden.ELYN;
+    const indices = ordenOpcionesPorPregunta[preguntaIdx]?.[ordenActual];
+    const listaIndices =
+      indices && indices.length === base.length
+        ? indices
+        : base.map((_, i) => i);
+    return listaIndices.map((origIdx) => ({
+      ...base[origIdx],
+      originalIndex: origIdx
+    }));
   }
-  return preguntaObj.opciones || [];
+
+  const base = preguntaObj.opciones || [];
+  const indices = ordenOpcionesPorPregunta[preguntaIdx];
+  const listaIndices =
+    indices && indices.length === base.length
+      ? indices
+      : base.map((_, i) => i);
+
+  return listaIndices.map((origIdx) => {
+    const op = base[origIdx];
+    return typeof op === "string"
+      ? { texto: op, originalIndex: origIdx }
+      : { ...op, originalIndex: origIdx };
+  });
 }
 
 function obtenerOrdenPredominanteHasta(limiteIdx) {
@@ -917,15 +969,18 @@ function renderizarPreguntaQuiz() {
 
   opcionesActuales.forEach((opObj, idx) => {
     const textoBruto = typeof opObj === "string" ? opObj : opObj.texto;
+    const sinLetra = textoBruto.replace(/^[A-E]\.\s*/i, "");
     const textoOpcion = esDeLasUltimasCuatro
-      ? textoBruto.replace(/^[^–—-]+(?:\s*[–—-]\s*)/, "")
-      : textoBruto;
+      ? sinLetra.replace(/^[^–—-]+(?:\s*[–—-]\s*)/, "")
+      : sinLetra;
+
+    const origIdx = opObj.originalIndex ?? idx;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "quiz-option";
     btn.setAttribute("role", "radio");
 
-    const estaSeleccionada = respuestasUsuario[indicePreguntaActual] === idx;
+    const estaSeleccionada = respuestasUsuario[indicePreguntaActual] === origIdx;
     btn.classList.toggle("is-selected", estaSeleccionada);
     btn.setAttribute("aria-checked", String(estaSeleccionada));
 
@@ -940,7 +995,7 @@ function renderizarPreguntaQuiz() {
     btn.appendChild(textoSpan);
 
     btn.addEventListener("click", () => {
-      respuestasUsuario[indicePreguntaActual] = idx;
+      respuestasUsuario[indicePreguntaActual] = origIdx;
       renderizarPreguntaQuiz();
     });
 
@@ -997,5 +1052,6 @@ if (quizNextBtn) {
 
 /* INICIALIZACIÓN */
 poblarSelectorPaises();
+prepararOrdenQuiz();
 detectarBanderaUsuario();
 renderizarPreguntaQuiz();
