@@ -864,8 +864,19 @@ function calcularResultadoQuiz() {
   };
 }
 
+function normalizarOrdenResultado(orden) {
+  return String(orden || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase();
+}
+
 function mostrarResultadoQuiz() {
   if (!quizQuestionsStep) return;
+
+  const playerHeader = quizQuestionsStep.querySelector(".quiz-player-banner");
+  if (playerHeader) playerHeader.classList.add("hidden");
 
   const res = calcularResultadoQuiz();
   let resultadoEl = document.getElementById("quizResultCard");
@@ -881,15 +892,37 @@ function mostrarResultadoQuiz() {
     }
   }
 
-  const ciudadTxt = res.academia.city ? ` (${res.academia.city})` : "";
+  const ordenSlug = normalizarOrdenResultado(res.orden);
+  resultadoEl.dataset.order = ordenSlug;
+
+  const ciudadTxt = res.academia.city ? res.academia.city : "Enclave arcano";
+  const origenTxt = res.pais ? ` · ${res.pais}` : "";
 
   resultadoEl.innerHTML = `
-    <span class="arcane-tag">✦ VEREDICTO DE LA PRUEBA ✦</span>
+    <div class="quiz-result-header">
+      <span class="arcane-tag">✦ VEREDICTO DE LA PRUEBA ✦</span>
+      <span class="quiz-result-order-badge">✦ Orden de ${res.orden}</span>
+    </div>
     <h3 class="quiz-result-title">${res.nombre || "Iniciado"}</h3>
-    <p class="quiz-result-item"><strong>Academia:</strong> ${res.academia.name}${ciudadTxt}</p>
-    <p class="quiz-result-item"><strong>Vínculo divino:</strong> ${res.vinculoDivino}</p>
-    <p class="quiz-result-item"><strong>Resonancia:</strong> ${res.resonancia}</p>
-    <p class="quiz-result-item"><strong>Orden:</strong> ${res.orden}</p>
+    <p class="quiz-result-subtitle">Primera Reverberación consumada${origenTxt}</p>
+
+    <div class="quiz-result-grid">
+      <div class="quiz-result-tile">
+        <span class="quiz-result-label">Academia asignada</span>
+        <span class="quiz-result-value">${res.academia.name}</span>
+        <span class="quiz-result-meta">${ciudadTxt}</span>
+      </div>
+      <div class="quiz-result-tile">
+        <span class="quiz-result-label">Vínculo divino</span>
+        <span class="quiz-result-value">${res.vinculoDivino}</span>
+        <span class="quiz-result-meta">Orden de ${res.orden}</span>
+      </div>
+    </div>
+
+    <div class="quiz-result-resonance">
+      <span class="quiz-result-label">Resonancia</span>
+      <p class="quiz-result-item">${res.resonancia}</p>
+    </div>
   `;
 
   resultadoEl.classList.remove("hidden");
@@ -912,6 +945,9 @@ function mostrarResultadoQuiz() {
 }
 
 function ocultarResultadoQuiz() {
+  const playerHeader = quizQuestionsStep?.querySelector(".quiz-player-banner");
+  if (playerHeader) playerHeader.classList.remove("hidden");
+
   const resultadoEl = document.getElementById("quizResultCard");
   if (resultadoEl) resultadoEl.classList.add("hidden");
 
