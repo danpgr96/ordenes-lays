@@ -2,6 +2,7 @@
 const navLinks = document.querySelectorAll(".nav-link");
 const tabScreens = document.querySelectorAll(".tab-screen");
 const quickTabButtons = document.querySelectorAll("[data-go-tab]");
+const brandWordmark = document.querySelector(".brand-wordmark[data-tab]");
 
 const globeContainer = document.getElementById("globeViz");
 const detailPanel = document.getElementById("academyDetail");
@@ -50,6 +51,29 @@ let tooltipTimeout = null;
 const letrasOpcion = ["A", "B", "C", "D", "E"];
 let indicePreguntaActual = 0;
 const respuestasUsuario = Array(preguntasQuiz.length).fill(null);
+let ordenOpcionesPorPregunta = [];
+
+function barajarIndices(longitud) {
+  const indices = Array.from({ length: longitud }, (_, i) => i);
+  for (let i = indices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+  }
+  return indices;
+}
+
+function prepararOrdenQuiz() {
+  ordenOpcionesPorPregunta = preguntasQuiz.map((pregunta) => {
+    if (pregunta.reverberacion && pregunta.porOrden) {
+      const mapa = {};
+      for (const [orden, lista] of Object.entries(pregunta.porOrden)) {
+        mapa[orden] = barajarIndices(lista.length);
+      }
+      return mapa;
+    }
+    return barajarIndices((pregunta.opciones || []).length);
+  });
+}
 
 const CODIGOS_PAISES_ISO2 = [
   "AD", "AE", "AF", "AG", "AI", "AL", "AM", "AO", "AQ", "AR", "AS", "AT", "AU", "AW", "AX", "AZ",
@@ -111,6 +135,7 @@ function reiniciarEstadoVistas() {
   for (let i = 0; i < respuestasUsuario.length; i++) {
     respuestasUsuario[i] = null;
   }
+  prepararOrdenQuiz();
   if (quizProgressFillEl) {
     quizProgressFillEl.style.width = "0%";
   }
@@ -160,6 +185,8 @@ function activarPestana(tabId) {
   });
 
   if (tabId === "quiz") {
+    prepararOrdenQuiz();
+    renderizarPreguntaQuiz();
     detectarBanderaUsuario();
   }
 
@@ -180,6 +207,13 @@ navLinks.forEach((link) => {
     activarPestana(link.dataset.tab);
   });
 });
+
+if (brandWordmark) {
+  brandWordmark.addEventListener("click", (e) => {
+    e.preventDefault();
+    activarPestana(brandWordmark.dataset.tab);
+  });
+}
 
 quickTabButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -578,6 +612,10 @@ function iniciarCuestionarioTrasIdentidad() {
   }
 
   actualizarCabeceraJugadorQuiz();
+  for (let i = 0; i < respuestasUsuario.length; i++) {
+    respuestasUsuario[i] = null;
+  }
+  prepararOrdenQuiz();
   indicePreguntaActual = 0;
   renderizarPreguntaQuiz();
 
@@ -716,9 +754,31 @@ function obtenerLetraOpcion(idx) {
 function obtenerOpcionesDePregunta(preguntaObj, preguntaIdx) {
   if (preguntaObj.reverberacion && preguntaObj.porOrden) {
     const ordenActual = obtenerOrdenPredominanteHasta(preguntaIdx - 1);
-    return preguntaObj.porOrden[ordenActual] || preguntaObj.porOrden.ELYN;
+    const base = preguntaObj.porOrden[ordenActual] || preguntaObj.porOrden.ELYN;
+    const indices = ordenOpcionesPorPregunta[preguntaIdx]?.[ordenActual];
+    const listaIndices =
+      indices && indices.length === base.length
+        ? indices
+        : base.map((_, i) => i);
+    return listaIndices.map((origIdx) => ({
+      ...base[origIdx],
+      originalIndex: origIdx
+    }));
   }
-  return preguntaObj.opciones || [];
+
+  const base = preguntaObj.opciones || [];
+  const indices = ordenOpcionesPorPregunta[preguntaIdx];
+  const listaIndices =
+    indices && indices.length === base.length
+      ? indices
+      : base.map((_, i) => i);
+
+  return listaIndices.map((origIdx) => {
+    const op = base[origIdx];
+    return typeof op === "string"
+      ? { texto: op, originalIndex: origIdx }
+      : { ...op, originalIndex: origIdx };
+  });
 }
 
 function obtenerOrdenPredominanteHasta(limiteIdx) {
@@ -804,8 +864,19 @@ function calcularResultadoQuiz() {
   };
 }
 
+function normalizarOrdenResultado(orden) {
+  return String(orden || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase();
+}
+
 function mostrarResultadoQuiz() {
   if (!quizQuestionsStep) return;
+
+  const playerHeader = quizQuestionsStep.querySelector(".quiz-player-banner");
+  if (playerHeader) playerHeader.classList.add("hidden");
 
   const res = calcularResultadoQuiz();
   let resultadoEl = document.getElementById("quizResultCard");
@@ -821,15 +892,37 @@ function mostrarResultadoQuiz() {
     }
   }
 
-  const ciudadTxt = res.academia.city ? ` (${res.academia.city})` : "";
+  const ordenSlug = normalizarOrdenResultado(res.orden);
+  resultadoEl.dataset.order = ordenSlug;
+
+  const ciudadTxt = res.academia.city ? res.academia.city : "Enclave arcano";
+  const origenTxt = res.pais ? ` · ${res.pais}` : "";
 
   resultadoEl.innerHTML = `
-    <span class="arcane-tag">✦ VEREDICTO DE LA PRUEBA ✦</span>
+    <div class="quiz-result-header">
+      <span class="arcane-tag">✦ VEREDICTO DE LA PRUEBA ✦</span>
+      <span class="quiz-result-order-badge">✦ Orden de ${res.orden}</span>
+    </div>
     <h3 class="quiz-result-title">${res.nombre || "Iniciado"}</h3>
-    <p class="quiz-result-item"><strong>Academia:</strong> ${res.academia.name}${ciudadTxt}</p>
-    <p class="quiz-result-item"><strong>Vínculo divino:</strong> ${res.vinculoDivino}</p>
-    <p class="quiz-result-item"><strong>Resonancia:</strong> ${res.resonancia}</p>
-    <p class="quiz-result-item"><strong>Orden:</strong> ${res.orden}</p>
+    <p class="quiz-result-subtitle">Primera Reverberación consumada${origenTxt}</p>
+
+    <div class="quiz-result-grid">
+      <div class="quiz-result-tile">
+        <span class="quiz-result-label">Academia asignada</span>
+        <span class="quiz-result-value">${res.academia.name}</span>
+        <span class="quiz-result-meta">${ciudadTxt}</span>
+      </div>
+      <div class="quiz-result-tile">
+        <span class="quiz-result-label">Vínculo divino</span>
+        <span class="quiz-result-value">${res.vinculoDivino}</span>
+        <span class="quiz-result-meta">Orden de ${res.orden}</span>
+      </div>
+    </div>
+
+    <div class="quiz-result-resonance">
+      <span class="quiz-result-label">Resonancia</span>
+      <p class="quiz-result-item">${res.resonancia}</p>
+    </div>
   `;
 
   resultadoEl.classList.remove("hidden");
@@ -852,6 +945,9 @@ function mostrarResultadoQuiz() {
 }
 
 function ocultarResultadoQuiz() {
+  const playerHeader = quizQuestionsStep?.querySelector(".quiz-player-banner");
+  if (playerHeader) playerHeader.classList.remove("hidden");
+
   const resultadoEl = document.getElementById("quizResultCard");
   if (resultadoEl) resultadoEl.classList.add("hidden");
 
@@ -909,15 +1005,18 @@ function renderizarPreguntaQuiz() {
 
   opcionesActuales.forEach((opObj, idx) => {
     const textoBruto = typeof opObj === "string" ? opObj : opObj.texto;
+    const sinLetra = textoBruto.replace(/^[A-E]\.\s*/i, "");
     const textoOpcion = esDeLasUltimasCuatro
-      ? textoBruto.replace(/^[^–—-]+(?:\s*[–—-]\s*)/, "")
-      : textoBruto;
+      ? sinLetra.replace(/^[^–—-]+(?:\s*[–—-]\s*)/, "")
+      : sinLetra;
+
+    const origIdx = opObj.originalIndex ?? idx;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "quiz-option";
     btn.setAttribute("role", "radio");
 
-    const estaSeleccionada = respuestasUsuario[indicePreguntaActual] === idx;
+    const estaSeleccionada = respuestasUsuario[indicePreguntaActual] === origIdx;
     btn.classList.toggle("is-selected", estaSeleccionada);
     btn.setAttribute("aria-checked", String(estaSeleccionada));
 
@@ -932,7 +1031,7 @@ function renderizarPreguntaQuiz() {
     btn.appendChild(textoSpan);
 
     btn.addEventListener("click", () => {
-      respuestasUsuario[indicePreguntaActual] = idx;
+      respuestasUsuario[indicePreguntaActual] = origIdx;
       renderizarPreguntaQuiz();
     });
 
@@ -989,5 +1088,6 @@ if (quizNextBtn) {
 
 /* INICIALIZACIÓN */
 poblarSelectorPaises();
+prepararOrdenQuiz();
 detectarBanderaUsuario();
 renderizarPreguntaQuiz();
