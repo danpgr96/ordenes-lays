@@ -6,23 +6,75 @@
   <title>Proyecto Custodio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Forum&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/estilos.css" />
   <script src="https://unpkg.com/globe.gl"></script>
 </head>
 <body>
-  <header>
-    <nav>
+  <header class="site-header" role="banner">
+    <div class="header-top">
+      <div class="header-socials" aria-label="Accesos rápidos a redes">
+
+      </div>
+
+      <a href="#inicio" class="brand-wordmark" data-tab="inicio" aria-label="Proyecto Custodio - Ir al inicio">
+        <span class="brand-wordmark__spark" aria-hidden="true">✦</span>
+        <span>Proyecto Custodio</span>
+        <span class="brand-wordmark__spark" aria-hidden="true">✦</span>
+      </a>
+
+      <div class="header-actions">
+        <a
+          href="https://discord.gg/sgfwUBB7"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-icon-link"
+          title="Discord"
+          aria-label="Discord"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+          </svg>
+        </a>
+        <a
+          href="https://www.tiktok.com/@laylaruiz.author?_r=1&_t=ZN-9CAO5sEIfNG"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-icon-link"
+          title="TikTok"
+          aria-label="TikTok"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+          </svg>
+        </a>
+        <a
+          href="https://www.instagram.com/laylaruiz.author?hvrq=cm9nbjBieHM3NW42"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-icon-link"
+          title="Instagram"
+          aria-label="Instagram"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <span id="userCountryFlag" class="nav-flag hidden" title="País detectado" aria-label="País detectado">
+        <img id="userFlagImg" src="" alt="" width="20" height="15" />
+        </span>
+      </div>
+    </div>
+
+    <nav class="header-nav" aria-label="Navegación principal">
       <a href="#inicio" class="nav-link active" data-tab="inicio">Inicio</a>
       <a href="#sobre-mi" class="nav-link" data-tab="sobre-mi">Sobre mí</a>
       <a href="#academias" class="nav-link" data-tab="academias">Academias</a>
       <a href="#quiz" class="nav-link" data-tab="quiz">Quiz</a>
       <a href="#lore" class="nav-link" data-tab="lore">Lore</a>
       <a href="#redes" class="nav-link" data-tab="redes">Redes Sociales</a>
-
-      <span id="userCountryFlag" class="nav-flag hidden" title="País detectado" aria-label="País detectado">
-        <img id="userFlagImg" src="" alt="" width="20" height="15" />
-      </span>
     </nav>
   </header>
 
@@ -45,7 +97,7 @@
               <span class="mini-news-card__date">Diciembre 2026</span>
               <h3 class="mini-news-card__title">Realiza tu Primer Reverberación</h3>
               <p class="mini-news-card__text">
-               ¿Estás preparado para descubrir quién eres dentro del mundo resonante?
+                ¿Estás preparado para descubrir quién eres dentro del mundo resonante?
                 <br><br>
                 Descubre tu Vínculo, tu Resonancia, tu Orden y la academia a la que perteneces. Realiza el test y desvela qué lugar te espera en este mundo.
               </p>
@@ -218,7 +270,7 @@
       </div>
     </section>
 
-<!-- PESTAÑA 6: REDES -->
+    <!-- PESTAÑA 6: REDES -->
     <section id="redes" class="tab-screen">
       <div class="screen-content center">
         <span class="arcane-tag">✦ CRÓNICAS Y AVANCES ✦</span>
@@ -226,14 +278,14 @@
 
         <div class="social-hub">
           <p class="social-cta">
-            El eco de las academias no termina aquí. Únete al santuario en <strong>Discord</strong> para debatir teorías, compartir tu Reverberación y conversar con la comunidad. Sigueme en <strong>TikTok</strong> e <strong>Instagram</strong> para no perderte ningún adelanto, y prepárate para el lanzamiento en <strong>Amazon</strong>.
+            El eco de las academias no termina aquí. Únete al santuario en <strong>Discord</strong> para debatir teorías, compartir tu Reverberación y conversar con la comunidad. Sígueme en <strong>TikTok</strong> e <strong>Instagram</strong> para no perderte ningún adelanto, y prepárate para el lanzamiento en <strong>Amazon</strong>.
           </p>
 
           <div class="social-links" role="navigation" aria-label="Enlaces oficiales y comunidad">
             <a
               id="discordInviteLink"
               class="social-link social-link--discord"
-              href="https://discord.gg/UNAMrNPSfy"
+              href="https://discord.gg/sgfwUBB7"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Unirse al servidor oficial de Discord"

@@ -2,6 +2,7 @@
 const navLinks = document.querySelectorAll(".nav-link");
 const tabScreens = document.querySelectorAll(".tab-screen");
 const quickTabButtons = document.querySelectorAll("[data-go-tab]");
+const brandWordmark = document.querySelector(".brand-wordmark[data-tab]");
 
 const globeContainer = document.getElementById("globeViz");
 const detailPanel = document.getElementById("academyDetail");
@@ -180,6 +181,13 @@ navLinks.forEach((link) => {
     activarPestana(link.dataset.tab);
   });
 });
+
+if (brandWordmark) {
+  brandWordmark.addEventListener("click", (e) => {
+    e.preventDefault();
+    activarPestana(brandWordmark.dataset.tab);
+  });
+}
 
 quickTabButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
